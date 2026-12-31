@@ -45,7 +45,7 @@ yarn frontend
 # → http://localhost:5173
 ```
 
-**Chi tiết:** [START_WEB.md](START_WEB.md) | [MONOREPO_COMPLETE.md](MONOREPO_COMPLETE.md)
+**Chi tiết:** [docs/guides/QUICK_START.md](docs/guides/QUICK_START.md) | [docs/migration/MONOREPO_COMPLETE.md](docs/migration/MONOREPO_COMPLETE.md)
 
 ## 📊 Current Status
 
@@ -57,15 +57,21 @@ yarn frontend
 
 ## 📚 Documentation
 
-### Quick Links
-- **[Quick Start](QUICK_START.md)** - Bắt đầu ngay trong 5 phút
-- **[Architecture](docs/architecture/suggest-from-chatGPT.md)** - Kiến trúc append-only pipeline
-- **[Implementation Guide](docs/implementation/README-NEW.md)** - Hướng dẫn chi tiết
-- **[Test Coverage](docs/testing/TESTS_COMPLETE.md)** - 31 tests, all passed
-- **[Final Report](docs/implementation/FINAL_REPORT.md)** - Báo cáo tổng kết
+### 🚀 Getting Started
+- **[Quick Start Guide](docs/guides/QUICK_START.md)** - Bắt đầu ngay trong 5 phút
+- **[Frontend Guide](docs/guides/FRONTEND_GUIDE.md)** - Sử dụng React dashboard
+- **[API Reference](docs/guides/API_GUIDE.md)** - Chi tiết 11 endpoints
 
-### Full Documentation
-Browse all docs: **[docs/](docs/)**
+### 🔄 Migration History
+- **[Monorepo Migration](docs/migration/)** - Chi tiết quá trình migrate sang Yarn workspaces
+- **[Testing Complete](docs/migration/TESTING_COMPLETE.md)** - 31/31 tests passed ✅
+
+### 📖 Project Info
+- **[Organization](ORGANIZATION.md)** - Project organization
+- **[Structure](PROJECT_STRUCTURE.md)** - Code structure details
+
+### 📂 Full Documentation
+Browse all docs: **[docs/](docs/)** | [docs/README.md](docs/README.md)
 
 ## 📂 Project Structure
 

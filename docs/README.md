@@ -1,40 +1,68 @@
 # Documentation
 
-Tài liệu chi tiết cho Zepp Life Archive system.
+Tài liệu dự án Zepp Life Archive được tổ chức theo cấu trúc sau:
 
-## 📂 Cấu trúc
+## 📚 Cấu Trúc
 
-### Root Files
-- **README.md** - Main project README (giữ ở root)
-- **QUICK_START.md** - Quick start guide
+```
+docs/
+├── README.md                    # (file này)
+├── guides/                      # Hướng dẫn sử dụng
+│   ├── QUICK_START.md          # Quick start guide
+│   ├── FRONTEND_GUIDE.md       # Frontend dashboard guide
+│   └── API_GUIDE.md            # API endpoints guide
+├── migration/                   # Tài liệu migration
+│   ├── MONOREPO_MIGRATION.md   # Migration planning
+│   ├── MONOREPO_COMPLETE.md    # Migration complete
+│   ├── TESTING_COMPLETE.md     # Testing report
+│   ├── TEST_RESULTS.md         # Detailed test results
+│   └── VERIFICATION.md         # Verification checklist
+└── archive/                     # Lưu trữ docs cũ
+    └── ...                      # Old/deprecated docs
+```
 
-### Architecture (`architecture/`)
-- **suggest-from-chatGPT.md** - Kiến trúc gốc từ ChatGPT
-- **INDEX.md** - System architecture overview
+## 🚀 Bắt Đầu
 
-### Implementation (`implementation/`)
-- **README-NEW.md** - Full implementation guide
-- **IMPLEMENTATION_STATUS.md** - Chi tiết trạng thái triển khai
-- **FINAL_REPORT.md** - Báo cáo tổng kết
-- **SUMMARY.md** - Tóm tắt dự án
+**Người dùng mới:**
+- Đọc [QUICK_START.md](guides/QUICK_START.md) để bắt đầu
+- Xem [FRONTEND_GUIDE.md](guides/FRONTEND_GUIDE.md) cho dashboard
 
-### Testing (`testing/`)
-- **TESTS_COMPLETE.md** - Test overview và philosophy
-- **TEST_SUMMARY.md** - Test results summary
-- **TEST_RESULTS.md** - Detailed test documentation
-- **VERIFICATION_COMPLETE.md** - Verification checklist
+**Developers:**
+- Xem [API_GUIDE.md](guides/API_GUIDE.md) cho API endpoints
+- Đọc migration docs trong `migration/` để hiểu cấu trúc
 
-## 🚀 Quick Links
+**Migration History:**
+- Xem `migration/` folder cho chi tiết quá trình migrate sang monorepo
 
-- [Quick Start](../QUICK_START.md) - Bắt đầu ngay
-- [Architecture](architecture/INDEX.md) - Hiểu kiến trúc
-- [Implementation](implementation/README-NEW.md) - Hướng dẫn triển khai
-- [Testing](testing/TESTS_COMPLETE.md) - Test coverage
+## 📖 Hướng Dẫn Chính
 
-## 📖 Đọc theo thứ tự
+### [Quick Start Guide](guides/QUICK_START.md)
+Hướng dẫn cài đặt và sử dụng cơ bản
 
-1. **Mới bắt đầu:** [QUICK_START.md](../QUICK_START.md)
-2. **Hiểu kiến trúc:** [architecture/suggest-from-chatGPT.md](architecture/suggest-from-chatGPT.md)
-3. **Chi tiết triển khai:** [implementation/README-NEW.md](implementation/README-NEW.md)
-4. **Xem test coverage:** [testing/TESTS_COMPLETE.md](testing/TESTS_COMPLETE.md)
-5. **Báo cáo cuối:** [implementation/FINAL_REPORT.md](implementation/FINAL_REPORT.md)
+### [Frontend Guide](guides/FRONTEND_GUIDE.md)
+Sử dụng React dashboard để xem dữ liệu
+
+### [API Guide](guides/API_GUIDE.md)
+Chi tiết các API endpoints
+
+## 🔄 Migration Documents
+
+### [Monorepo Migration](migration/MONOREPO_MIGRATION.md)
+Kế hoạch và lý do migrate sang monorepo
+
+### [Testing Complete](migration/TESTING_COMPLETE.md)
+Báo cáo test đầy đủ sau migration
+
+### [Verification Checklist](migration/VERIFICATION.md)
+Checklist xác minh migration thành công
+
+## 📂 Root Documentation
+
+Các file quan trọng ở root project:
+- **README.md** - Project overview và commands
+- **ORGANIZATION.md** - Project organization
+- **PROJECT_STRUCTURE.md** - Code structure details
+
+## 🗂️ Archive
+
+Docs cũ/deprecated được lưu trong `archive/` folder.
