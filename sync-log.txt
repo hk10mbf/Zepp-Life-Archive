@@ -1,0 +1,19 @@
+
+> zepp-life-archive@1.0.0 sync
+> node src/cli/sync.js
+
+
+============================================================
+Zepp Life Archive - Incremental Sync
+============================================================
+🔄 Starting synchronization...
+
+📦 Initializing database...
+Error executing: CREATE INDEX IF NOT EXISTS idx_import_batches_stat...
+
+❌ Error: no such table: main.import_batches
+Error: no such table: main.import_batches
+    at g.handleError (D:\Khuynh\Coding\Zepp Life App to 31122026\node_modules\sql.js\dist\sql-wasm.js:119:97)
+    at g.run (D:\Khuynh\Coding\Zepp Life App to 31122026\node_modules\sql.js\dist\sql-wasm.js:114:406)
+    at initializeDatabase (D:\Khuynh\Coding\Zepp Life App to 31122026\src\database\connection.js:83:10)
+    at async sync (D:\Khuynh\Coding\Zepp Life App to 31122026\src\cli\sync.js:21:5)

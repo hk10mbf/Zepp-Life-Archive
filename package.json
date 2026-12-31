@@ -1,0 +1,36 @@
+{
+  "name": "zepp-life-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal health data archive for Zepp Life - Append-only Data Pipeline",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "inspect": "node src/cli/inspect.js",
+    "sync": "node src/cli/sync.js",
+    "export": "node src/cli/export.js",
+    "backup": "node src/cli/backup.js",
+    "restore": "node src/cli/restore.js",
+    "db:info": "node src/cli/db-info.js",
+    "test": "node tests/run-tests.js",
+    "test:unit": "node tests/run-tests.js",
+    "test:integration": "node tests/integration/full-workflow.test.js"
+  },
+  "keywords": [
+    "zepp-life",
+    "health-data",
+    "archive",
+    "append-only",
+    "sqlite",
+    "encryption"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.0",
+    "sql.js": "^1.17.0"
+  }
+}

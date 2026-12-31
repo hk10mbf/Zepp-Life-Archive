@@ -1,0 +1,179 @@
+{
+  "datasets": [
+    {
+      "name": "ACTIVITY",
+      "folder": "ACTIVITY",
+      "tableName": "activity",
+      "description": "Hoạt động hàng ngày",
+      "columns": [
+        { "name": "date", "type": "TEXT", "primaryKey": true },
+        { "name": "steps", "type": "INTEGER" },
+        { "name": "distance", "type": "REAL" },
+        { "name": "runDistance", "type": "REAL" },
+        { "name": "calories", "type": "INTEGER" }
+      ],
+      "naturalKey": ["date"],
+      "timestampColumn": "date"
+    },
+    {
+      "name": "ACTIVITY_MINUTE",
+      "folder": "ACTIVITY_MINUTE",
+      "tableName": "activity_minute",
+      "description": "Hoạt động từng phút",
+      "columns": [
+        { "name": "date", "type": "TEXT", "primaryKey": true },
+        { "name": "time", "type": "TEXT", "primaryKey": true },
+        { "name": "steps", "type": "INTEGER" }
+      ],
+      "naturalKey": ["date", "time"],
+      "timestampColumns": ["date", "time"]
+    },
+    {
+      "name": "ACTIVITY_STAGE",
+      "folder": "ACTIVITY_STAGE",
+      "tableName": "activity_stage",
+      "description": "Các giai đoạn hoạt động",
+      "columns": [
+        { "name": "date", "type": "TEXT", "primaryKey": true },
+        { "name": "start", "type": "TEXT", "primaryKey": true },
+        { "name": "stop", "type": "TEXT", "primaryKey": true },
+        { "name": "distance", "type": "REAL" },
+        { "name": "calories", "type": "INTEGER" },
+        { "name": "steps", "type": "INTEGER" }
+      ],
+      "naturalKey": ["date", "start", "stop"],
+      "timestampColumns": ["date", "start", "stop"]
+    },
+    {
+      "name": "BODY",
+      "folder": "BODY",
+      "tableName": "body",
+      "description": "Số đo cơ thể",
+      "columns": [
+        { "name": "time", "type": "TEXT", "primaryKey": true },
+        { "name": "weight", "type": "REAL" },
+        { "name": "height", "type": "REAL" },
+        { "name": "bmi", "type": "REAL" },
+        { "name": "fatRate", "type": "REAL" },
+        { "name": "bodyWaterRate", "type": "REAL" },
+        { "name": "boneMass", "type": "REAL" },
+        { "name": "metabolism", "type": "REAL" },
+        { "name": "muscleRate", "type": "REAL" },
+        { "name": "visceralFat", "type": "INTEGER" }
+      ],
+      "naturalKey": ["time"],
+      "timestampColumn": "time"
+    },
+    {
+      "name": "HEALTH_DATA",
+      "folder": "HEALTH_DATA",
+      "tableName": "health_data",
+      "description": "Số đo sức khỏe",
+      "columns": [
+        { "name": "date", "type": "TEXT", "primaryKey": true },
+        { "name": "time", "type": "TEXT", "primaryKey": true },
+        { "name": "arm", "type": "REAL" },
+        { "name": "calf", "type": "REAL" },
+        { "name": "chest", "type": "REAL" },
+        { "name": "hip", "type": "REAL" },
+        { "name": "thigh", "type": "REAL" },
+        { "name": "waist", "type": "REAL" }
+      ],
+      "naturalKey": ["date", "time"],
+      "timestampColumns": ["date", "time"]
+    },
+    {
+      "name": "HEARTRATE",
+      "folder": "HEARTRATE",
+      "tableName": "heartrate",
+      "description": "Nhịp tim thủ công",
+      "columns": [
+        { "name": "time", "type": "TEXT", "primaryKey": true },
+        { "name": "heartRate", "type": "INTEGER" }
+      ],
+      "naturalKey": ["time"],
+      "timestampColumn": "time"
+    },
+    {
+      "name": "HEARTRATE_AUTO",
+      "folder": "HEARTRATE_AUTO",
+      "tableName": "heartrate_auto",
+      "description": "Nhịp tim tự động",
+      "columns": [
+        { "name": "date", "type": "TEXT", "primaryKey": true },
+        { "name": "time", "type": "TEXT", "primaryKey": true },
+        { "name": "heartRate", "type": "INTEGER" }
+      ],
+      "naturalKey": ["date", "time"],
+      "timestampColumns": ["date", "time"]
+    },
+    {
+      "name": "SLEEP",
+      "folder": "SLEEP",
+      "tableName": "sleep",
+      "description": "Giấc ngủ hàng ngày",
+      "columns": [
+        { "name": "date", "type": "TEXT", "primaryKey": true },
+        { "name": "deepSleepTime", "type": "INTEGER" },
+        { "name": "shallowSleepTime", "type": "INTEGER" },
+        { "name": "wakeTime", "type": "INTEGER" },
+        { "name": "start", "type": "TEXT" },
+        { "name": "stop", "type": "TEXT" },
+        { "name": "REMTime", "type": "INTEGER" },
+        { "name": "naps", "type": "TEXT" }
+      ],
+      "naturalKey": ["date"],
+      "timestampColumn": "date"
+    },
+    {
+      "name": "SLEEP_MINUTE",
+      "folder": "SLEEP_MINUTE",
+      "tableName": "sleep_minute",
+      "description": "Chi tiết giấc ngủ từng phút",
+      "columns": [
+        { "name": "date", "type": "TEXT", "primaryKey": true },
+        { "name": "time", "type": "TEXT", "primaryKey": true },
+        { "name": "stage", "type": "TEXT" },
+        { "name": "hr", "type": "INTEGER" },
+        { "name": "respiratory_rate", "type": "REAL" }
+      ],
+      "naturalKey": ["date", "time"],
+      "timestampColumns": ["date", "time"]
+    },
+    {
+      "name": "SPORT",
+      "folder": "SPORT",
+      "tableName": "sport",
+      "description": "Các hoạt động thể thao",
+      "columns": [
+        { "name": "type", "type": "INTEGER" },
+        { "name": "startTime", "type": "TEXT", "primaryKey": true },
+        { "name": "sportTime(s)", "type": "REAL" },
+        { "name": "maxPace(/meter)", "type": "REAL" },
+        { "name": "minPace(/meter)", "type": "REAL" },
+        { "name": "distance(m)", "type": "REAL" },
+        { "name": "avgPace(/meter)", "type": "REAL" },
+        { "name": "calories(kcal)", "type": "REAL" }
+      ],
+      "naturalKey": ["startTime"],
+      "timestampColumn": "startTime"
+    },
+    {
+      "name": "USER",
+      "folder": "USER",
+      "tableName": "user",
+      "description": "Thông tin người dùng",
+      "columns": [
+        { "name": "userId", "type": "INTEGER", "primaryKey": true },
+        { "name": "gender", "type": "INTEGER" },
+        { "name": "height", "type": "REAL" },
+        { "name": "weight", "type": "REAL" },
+        { "name": "nickName", "type": "TEXT" },
+        { "name": "avatar", "type": "TEXT" },
+        { "name": "birthday", "type": "TEXT" }
+      ],
+      "naturalKey": ["userId"],
+      "timestampColumn": null
+    }
+  ]
+}

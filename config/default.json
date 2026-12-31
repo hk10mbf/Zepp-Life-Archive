@@ -1,0 +1,38 @@
+{
+  "database": {
+    "path": "data/database/zepp-life.db",
+    "options": {
+      "verbose": false
+    }
+  },
+  "paths": {
+    "incoming": "data/incoming/zepp-life",
+    "database": "data/database",
+    "exports": {
+      "json": "data/exports/json",
+      "sql": "data/exports/sql"
+    },
+    "staging": "data/staging",
+    "backups": "backups"
+  },
+  "import": {
+    "batchSize": 1000,
+    "enableValidation": true,
+    "enableConflictTracking": true
+  },
+  "export": {
+    "includeSystemTables": false,
+    "prettyJson": true
+  },
+  "backup": {
+    "algorithm": "aes-256-gcm",
+    "compression": "gzip",
+    "keyDerivation": "scrypt",
+    "includeDatabase": true,
+    "includeExports": true
+  },
+  "logging": {
+    "level": "info",
+    "file": "logs/zepp-life.log"
+  }
+}

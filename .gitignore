@@ -1,0 +1,32 @@
+node_modules/
+.env
+.env.*
+
+# Raw personal data - KHÔNG commit plaintext
+data/incoming/
+data/database/
+data/exports/
+data/staging/
+
+# Encrypted backups are allowed in Git
+backups/*
+!backups/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# SQLite temporary files
+*.db-wal
+*.db-shm
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
