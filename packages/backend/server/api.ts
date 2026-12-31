@@ -2,10 +2,10 @@ import express, { type Request, type Response } from 'express';
 import cors from 'cors';
 import { getDatabase } from '#database/connection.js';
 import { formatResults } from '#database/query-utils.js';
-import type { DbRecord } from '#database/query-utils.js';
 import type {
   ActivityDay,
   ActivityHeatmapResponse,
+  ActivityMinuteResponse,
   ActivityRangeResponse,
   BodyHistoryResponse,
   BodyMeasurement,
@@ -16,6 +16,7 @@ import type {
   HealthResponse,
   HeartRateRangeResponse,
   SleepDay,
+  SleepMinuteResponse,
   SleepRangeResponse,
   SportSession,
   SportSessionsResponse,
@@ -429,7 +430,15 @@ app.get('/api/sport/sessions', async (req: Request, res: Response) => {
 
     const result = db.exec(
       `
-      SELECT *
+      SELECT
+        type,
+        startTime,
+        "sportTime(s)"   AS sportTimeSec,
+        "maxPace(/meter)" AS maxPacePerM,
+        "minPace(/meter)" AS minPacePerM,
+        "distance(m)"    AS distanceM,
+        "avgPace(/meter)" AS avgPacePerM,
+        "calories(kcal)" AS caloriesKcal
       FROM sport
       ORDER BY startTime DESC
       LIMIT ?
@@ -504,6 +513,70 @@ app.get('/api/meta/date-range', async (_req: Request, res: Response) => {
   }
 });
 
+// 11. Activity minute-level steps for a single date (defaults to latest available)
+app.get('/api/activity/minute', async (req: Request, res: Response) => {
+  try {
+    const db = await getDatabase();
+    let date: string | null | undefined = asString(req.query.date);
+
+    if (!date) {
+      const r = db.exec('SELECT MAX(date) AS d FROM activity_minute');
+      date = (formatResults(r)[0] as { d?: string } | undefined)?.d ?? null;
+    }
+
+    const result = db.exec(
+      `
+      SELECT time, steps
+      FROM activity_minute
+      WHERE date = ?
+      ORDER BY time ASC
+    `,
+      [date]
+    );
+
+    const response: ActivityMinuteResponse = {
+      date: date ?? null,
+      data: formatResults(result) as ActivityMinuteResponse['data']
+    };
+    res.json(response);
+  } catch (error) {
+    console.error('Error fetching activity minute data:', error);
+    res.status(500).json({ error: (error as Error).message });
+  }
+});
+
+// 12. Sleep minute-level stages for a single date (defaults to latest available)
+app.get('/api/sleep/minutes', async (req: Request, res: Response) => {
+  try {
+    const db = await getDatabase();
+    let date: string | null | undefined = asString(req.query.date);
+
+    if (!date) {
+      const r = db.exec('SELECT MAX(date) AS d FROM sleep_minute');
+      date = (formatResults(r)[0] as { d?: string } | undefined)?.d ?? null;
+    }
+
+    const result = db.exec(
+      `
+      SELECT time, stage, hr
+      FROM sleep_minute
+      WHERE date = ?
+      ORDER BY time ASC
+    `,
+      [date]
+    );
+
+    const response: SleepMinuteResponse = {
+      date: date ?? null,
+      data: formatResults(result) as SleepMinuteResponse['data']
+    };
+    res.json(response);
+  } catch (error) {
+    console.error('Error fetching sleep minute data:', error);
+    res.status(500).json({ error: (error as Error).message });
+  }
+});
+
 // Start server
 app.listen(PORT, () => {
   console.log(`\n🚀 Zepp Life API Server`);
@@ -520,6 +593,8 @@ app.listen(PORT, () => {
   console.log(`   GET /api/stats/overview`);
   console.log(`   GET /api/body/history?limit=30`);
   console.log(`   GET /api/sport/sessions?limit=20`);
+  console.log(`   GET /api/activity/minute?date=YYYY-MM-DD`);
+  console.log(`   GET /api/sleep/minutes?date=YYYY-MM-DD`);
   console.log(`   GET /api/meta/date-range`);
   console.log(`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`);
 });

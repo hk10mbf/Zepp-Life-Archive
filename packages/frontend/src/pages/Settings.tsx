@@ -15,10 +15,7 @@ export default function Settings() {
       try {
         setLoading(true);
         setError(null);
-        const [ranges, overview] = await Promise.all([
-          api.getDateRange(),
-          api.getStatsOverview()
-        ]);
+        const [ranges, overview] = await Promise.all([api.getDateRange(), api.getStatsOverview()]);
         setDateRanges(ranges);
         setStats(overview);
       } catch (err) {
@@ -44,9 +41,7 @@ export default function Settings() {
   if (error) {
     return (
       <div className="settings-page">
-        <div style={{ padding: '40px', textAlign: 'center', color: '#ef4444' }}>
-          Error: {error}
-        </div>
+        <div style={{ padding: '40px', textAlign: 'center', color: '#ef4444' }}>Error: {error}</div>
       </div>
     );
   }
@@ -67,12 +62,15 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Activity Data:</span>
                 <span className="info-value">
-                  {formatZeppDate(dateRanges.activity.firstDate)} - {formatZeppDate(dateRanges.activity.lastDate)}
+                  {formatZeppDate(dateRanges.activity.firstDate)} -{' '}
+                  {formatZeppDate(dateRanges.activity.lastDate)}
                 </span>
               </div>
               <div className="info-item">
                 <span className="info-label">Activity Records:</span>
-                <span className="info-value">{(dateRanges.activity.count ?? 0).toLocaleString()}</span>
+                <span className="info-value">
+                  {(dateRanges.activity.count ?? 0).toLocaleString()}
+                </span>
               </div>
             </>
           )}
@@ -81,12 +79,15 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Heart Rate Data:</span>
                 <span className="info-value">
-                  {formatZeppDate(dateRanges.heartRate.firstDate)} - {formatZeppDate(dateRanges.heartRate.lastDate)}
+                  {formatZeppDate(dateRanges.heartRate.firstDate)} -{' '}
+                  {formatZeppDate(dateRanges.heartRate.lastDate)}
                 </span>
               </div>
               <div className="info-item">
                 <span className="info-label">Heart Rate Records:</span>
-                <span className="info-value">{(dateRanges.heartRate.count ?? 0).toLocaleString()}</span>
+                <span className="info-value">
+                  {(dateRanges.heartRate.count ?? 0).toLocaleString()}
+                </span>
               </div>
             </>
           )}
@@ -95,7 +96,8 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Sleep Data:</span>
                 <span className="info-value">
-                  {formatZeppDate(dateRanges.sleep.firstDate)} - {formatZeppDate(dateRanges.sleep.lastDate)}
+                  {formatZeppDate(dateRanges.sleep.firstDate)} -{' '}
+                  {formatZeppDate(dateRanges.sleep.lastDate)}
                 </span>
               </div>
               <div className="info-item">
@@ -109,7 +111,8 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Body Data:</span>
                 <span className="info-value">
-                  {formatZeppDate(dateRanges.body.firstDate)} - {formatZeppDate(dateRanges.body.lastDate)}
+                  {formatZeppDate(dateRanges.body.firstDate)} -{' '}
+                  {formatZeppDate(dateRanges.body.lastDate)}
                 </span>
               </div>
               <div className="info-item">
@@ -171,9 +174,9 @@ export default function Settings() {
         <div className="about-content">
           <h3>Zepp Life Archive</h3>
           <p>
-            A personal health data visualization dashboard built to analyze and explore data exported
-            from the Zepp Life (formerly Mi Fit) app. This project helps you understand your activity,
-            sleep, heart rate, and body metrics over time.
+            A personal health data visualization dashboard built to analyze and explore data
+            exported from the Zepp Life (formerly Mi Fit) app. This project helps you understand
+            your activity, sleep, heart rate, and body metrics over time.
           </p>
 
           <h3>Tech Stack</h3>
@@ -190,8 +193,8 @@ export default function Settings() {
 
           <h3>Data Privacy</h3>
           <p>
-            All your health data is stored locally on your machine. No data is sent to external servers.
-            The application runs entirely offline after the initial setup.
+            All your health data is stored locally on your machine. No data is sent to external
+            servers. The application runs entirely offline after the initial setup.
           </p>
 
           <h3>Version</h3>

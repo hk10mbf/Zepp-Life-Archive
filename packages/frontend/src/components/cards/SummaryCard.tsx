@@ -16,7 +16,7 @@ export default function SummaryCard({
   value,
   unit,
   subtitle,
-  color = 'blue'
+  color = 'blue',
 }: SummaryCardProps) {
   return (
     <div className={`summary-card summary-card-${color}`}>
@@ -34,9 +34,7 @@ export default function SummaryCard({
           <span className="value-na">N/A</span>
         )}
       </div>
-      {subtitle && (
-        <div className="summary-card-subtitle">{subtitle}</div>
-      )}
+      {subtitle && <div className="summary-card-subtitle">{subtitle}</div>}
     </div>
   );
 }

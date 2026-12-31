@@ -62,8 +62,37 @@ export interface BodyMeasurement extends JsonRecord {
 }
 
 export interface SportSession extends JsonRecord {
-  startTime?: string;
-  [key: string]: JsonValue | undefined;
+  type?: number | null;
+  startTime?: string | null;
+  sportTimeSec?: number | null;
+  maxPacePerM?: number | null;
+  minPacePerM?: number | null;
+  distanceM?: number | null;
+  avgPacePerM?: number | null;
+  caloriesKcal?: number | null;
+}
+
+export interface ActivityMinutePoint {
+  time?: string;
+  steps?: number;
+}
+
+export interface ActivityMinuteResponse {
+  /** Date the minute data belongs to (defaults to latest available) */
+  date: string | null;
+  data: ActivityMinutePoint[];
+}
+
+export interface SleepMinutePoint {
+  time?: string;
+  stage?: string;
+  hr?: number | null;
+}
+
+export interface SleepMinuteResponse {
+  /** Date the minute data belongs to (defaults to latest available) */
+  date: string | null;
+  data: SleepMinutePoint[];
 }
 
 export interface DashboardSummary {

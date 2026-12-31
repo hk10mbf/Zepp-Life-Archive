@@ -1,7 +1,16 @@
 import React from 'react';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-  PieChart, Pie, Cell
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
 } from 'recharts';
 import type { DailyHeartRate } from '@zepp/core';
 import { formatZeppDate } from '@/utils/dates';
@@ -18,29 +27,29 @@ const ZONE_LABELS = [
   'Zone 2 (100-120)',
   'Zone 3 (120-140)',
   'Zone 4 (140-160)',
-  'Zone 5 (>160)'
+  'Zone 5 (>160)',
 ] as const;
 
 export default function HeartRateChart({ data, chartType = 'trend' }: HeartRateChartProps) {
   if (!data || data.length === 0) {
-    return <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>No heart rate data available</div>;
+    return (
+      <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
+        No heart rate data available
+      </div>
+    );
   }
 
   if (chartType === 'trend') {
-    const chartData = data.map(d => ({
+    const chartData = data.map((d) => ({
       ...d,
-      dateLabel: formatZeppDate(d.date, 'dd/MM')
+      dateLabel: formatZeppDate(d.date, 'dd/MM'),
     }));
 
     return (
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-          <XAxis
-            dataKey="dateLabel"
-            stroke="#64748b"
-            style={{ fontSize: '12px' }}
-          />
+          <XAxis dataKey="dateLabel" stroke="#64748b" style={{ fontSize: '12px' }} />
           <YAxis
             stroke="#64748b"
             style={{ fontSize: '12px' }}
@@ -51,7 +60,7 @@ export default function HeartRateChart({ data, chartType = 'trend' }: HeartRateC
               backgroundColor: 'white',
               border: '1px solid #e2e8f0',
               borderRadius: '8px',
-              fontSize: '12px'
+              fontSize: '12px',
             }}
             formatter={(value) => [Math.round(value as number) + ' bpm']}
           />
@@ -92,10 +101,10 @@ export default function HeartRateChart({ data, chartType = 'trend' }: HeartRateC
       'Zone 2 (100-120)': 0,
       'Zone 3 (120-140)': 0,
       'Zone 4 (140-160)': 0,
-      'Zone 5 (>160)': 0
+      'Zone 5 (>160)': 0,
     };
 
-    data.forEach(d => {
+    data.forEach((d) => {
       const avgHR = d.avg_hr ?? 0;
       if (avgHR < 100) zones['Zone 1 (<100)']++;
       else if (avgHR < 120) zones['Zone 2 (100-120)']++;
@@ -104,7 +113,7 @@ export default function HeartRateChart({ data, chartType = 'trend' }: HeartRateC
       else zones['Zone 5 (>160)']++;
     });
 
-    return ZONE_LABELS.map(name => ({ name, value: zones[name] }));
+    return ZONE_LABELS.map((name) => ({ name, value: zones[name] }));
   };
 
   const zoneData = calculateZones();
@@ -118,9 +127,7 @@ export default function HeartRateChart({ data, chartType = 'trend' }: HeartRateC
           cx="50%"
           cy="50%"
           labelLine={false}
-          label={({ name, percent }) =>
-            `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`
-          }
+          label={({ name, percent }) => `${name}: ${((percent ?? 0) * 100).toFixed(0)}%`}
           outerRadius={100}
           fill="#8884d8"
           dataKey="value"

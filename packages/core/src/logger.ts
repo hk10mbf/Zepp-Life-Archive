@@ -8,7 +8,7 @@ const LOG_LEVELS: Record<LogLevel, number> = {
   debug: 0,
   info: 1,
   warn: 2,
-  error: 3
+  error: 3,
 };
 
 let currentLevel: number = LOG_LEVELS.info;
@@ -63,5 +63,5 @@ export const logger = {
   warn,
   error,
   success,
-  step
+  step,
 };

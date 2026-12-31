@@ -1,7 +1,15 @@
 import React from 'react';
 import {
-  LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  ResponsiveContainer
+  LineChart,
+  Line,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
 } from 'recharts';
 import type { SleepDay } from '@zepp/core';
 import { formatZeppDate } from '@/utils/dates';
@@ -15,16 +23,20 @@ export interface SleepChartProps {
 
 export default function SleepChart({ data, chartType = 'duration' }: SleepChartProps) {
   if (!data || data.length === 0) {
-    return <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>No sleep data available</div>;
+    return (
+      <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
+        No sleep data available
+      </div>
+    );
   }
 
-  const chartData = data.map(d => ({
+  const chartData = data.map((d) => ({
     ...d,
     dateLabel: formatZeppDate(d.date, 'dd/MM'),
     totalHours: ((d.deepSleepTime ?? 0) + (d.shallowSleepTime ?? 0)) / 60,
     deepHours: (d.deepSleepTime ?? 0) / 60,
     lightHours: (d.shallowSleepTime ?? 0) / 60,
-    wakeHours: (d.wakeTime ?? 0) / 60
+    wakeHours: (d.wakeTime ?? 0) / 60,
   }));
 
   if (chartType === 'duration') {
@@ -32,11 +44,7 @@ export default function SleepChart({ data, chartType = 'duration' }: SleepChartP
       <ResponsiveContainer width="100%" height={300}>
         <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-          <XAxis
-            dataKey="dateLabel"
-            stroke="#64748b"
-            style={{ fontSize: '12px' }}
-          />
+          <XAxis dataKey="dateLabel" stroke="#64748b" style={{ fontSize: '12px' }} />
           <YAxis
             stroke="#8b5cf6"
             style={{ fontSize: '12px' }}
@@ -47,7 +55,7 @@ export default function SleepChart({ data, chartType = 'duration' }: SleepChartP
               backgroundColor: 'white',
               border: '1px solid #e2e8f0',
               borderRadius: '8px',
-              fontSize: '12px'
+              fontSize: '12px',
             }}
             formatter={(value) => [(value as number).toFixed(1) + ' hours', 'Sleep Duration']}
           />
@@ -71,11 +79,7 @@ export default function SleepChart({ data, chartType = 'duration' }: SleepChartP
     <ResponsiveContainer width="100%" height={300}>
       <AreaChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-        <XAxis
-          dataKey="dateLabel"
-          stroke="#64748b"
-          style={{ fontSize: '12px' }}
-        />
+        <XAxis dataKey="dateLabel" stroke="#64748b" style={{ fontSize: '12px' }} />
         <YAxis
           stroke="#64748b"
           style={{ fontSize: '12px' }}
@@ -86,7 +90,7 @@ export default function SleepChart({ data, chartType = 'duration' }: SleepChartP
             backgroundColor: 'white',
             border: '1px solid #e2e8f0',
             borderRadius: '8px',
-            fontSize: '12px'
+            fontSize: '12px',
           }}
           formatter={(value) => [(value as number).toFixed(1) + ' hours']}
         />

@@ -1,6 +1,13 @@
 import React from 'react';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
 } from 'recharts';
 import type { ActivityDay } from '@zepp/core';
 import { formatZeppDate } from '@/utils/dates';
@@ -21,13 +28,17 @@ interface MetricConfig {
 
 export default function ActivityChart({ data, metric = 'steps' }: ActivityChartProps) {
   if (!data || data.length === 0) {
-    return <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>No data available</div>;
+    return (
+      <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
+        No data available
+      </div>
+    );
   }
 
-  const chartData = data.map(d => ({
+  const chartData = data.map((d) => ({
     ...d,
     dateLabel: formatZeppDate(d.date, 'dd/MM'),
-    distance: d.distance ? (d.distance as number) / 1000 : 0 // Convert to km
+    distance: d.distance ? (d.distance as number) / 1000 : 0, // Convert to km
   }));
 
   const getMetricConfig = (): MetricConfig => {
@@ -49,26 +60,16 @@ export default function ActivityChart({ data, metric = 'steps' }: ActivityChartP
     <ResponsiveContainer width="100%" height={300}>
       <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-        <XAxis
-          dataKey="dateLabel"
-          stroke="#64748b"
-          style={{ fontSize: '12px' }}
-        />
-        <YAxis
-          stroke={config.color}
-          style={{ fontSize: '12px' }}
-        />
+        <XAxis dataKey="dateLabel" stroke="#64748b" style={{ fontSize: '12px' }} />
+        <YAxis stroke={config.color} style={{ fontSize: '12px' }} />
         <Tooltip
           contentStyle={{
             backgroundColor: 'white',
             border: '1px solid #e2e8f0',
             borderRadius: '8px',
-            fontSize: '12px'
+            fontSize: '12px',
           }}
-          formatter={(value) => [
-            (value as number).toLocaleString() + config.unit,
-            config.name
-          ]}
+          formatter={(value) => [(value as number).toLocaleString() + config.unit, config.name]}
         />
         <Legend />
         <Line

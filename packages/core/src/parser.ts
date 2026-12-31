@@ -9,7 +9,7 @@ export function parseCSV(filepath: string): CsvRecord[] {
   let content = fs.readFileSync(filepath, 'utf-8');
 
   // Remove BOM if present
-  if (content.charCodeAt(0) === 0xFEFF) {
+  if (content.charCodeAt(0) === 0xfeff) {
     content = content.slice(1);
   }
 
@@ -23,22 +23,19 @@ export function parseCSV(filepath: string): CsvRecord[] {
       skip_empty_lines: true,
       relax_column_count: true,
       trim: true,
-      bom: true
+      bom: true,
     });
 
     return records as CsvRecord[];
   } catch (error) {
-    throw new Error(`Failed to parse CSV: ${(error as Error).message}`);
+    throw new Error(`Failed to parse CSV: ${(error as Error).message}`, { cause: error });
   }
 }
 
 /**
  * Validate record against dataset schema
  */
-export function validateRecord(
-  record: CsvRecord,
-  dataset: { columns: ColumnDef[] }
-): string[] {
+export function validateRecord(record: CsvRecord, dataset: { columns: ColumnDef[] }): string[] {
   const errors: string[] = [];
 
   // Check required columns

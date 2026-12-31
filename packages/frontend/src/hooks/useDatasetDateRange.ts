@@ -16,10 +16,7 @@ export interface DatasetDateRange {
  * Falls back to today-based range if metadata is unavailable.
  * Returns null while the meta request is in flight.
  */
-export function useDatasetDateRange(
-  dataset: DateRangeDataset,
-  days = 90
-): DatasetDateRange | null {
+export function useDatasetDateRange(dataset: DateRangeDataset, days = 90): DatasetDateRange | null {
   const [range, setRange] = useState<DatasetDateRange | null>(null);
 
   useEffect(() => {

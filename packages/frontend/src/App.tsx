@@ -1,28 +1,30 @@
-import React, { useState } from 'react';
-import Dashboard from '@/pages/Dashboard';
-import Activity from '@/pages/Activity';
-import Sleep from '@/pages/Sleep';
-import HeartRate from '@/pages/HeartRate';
-import Body from '@/pages/Body';
-import Settings from '@/pages/Settings';
+import React, { lazy, Suspense, useState } from 'react';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import './App.css';
 
-type Page = 'dashboard' | 'activity' | 'sleep' | 'heartrate' | 'body' | 'settings';
+const Dashboard = lazy(() => import('@/pages/Dashboard'));
+const Activity = lazy(() => import('@/pages/Activity'));
+const Sleep = lazy(() => import('@/pages/Sleep'));
+const HeartRate = lazy(() => import('@/pages/HeartRate'));
+const Body = lazy(() => import('@/pages/Body'));
+const Sport = lazy(() => import('@/pages/Sport'));
+const Settings = lazy(() => import('@/pages/Settings'));
+
+type Page = 'dashboard' | 'activity' | 'sleep' | 'heartrate' | 'body' | 'sport' | 'settings';
+
+const pages: Record<Page, React.LazyExoticComponent<React.ComponentType>> = {
+  dashboard: Dashboard,
+  activity: Activity,
+  sleep: Sleep,
+  heartrate: HeartRate,
+  body: Body,
+  sport: Sport,
+  settings: Settings,
+};
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'dashboard': return <Dashboard />;
-      case 'activity': return <Activity />;
-      case 'sleep': return <Sleep />;
-      case 'heartrate': return <HeartRate />;
-      case 'body': return <Body />;
-      case 'settings': return <Settings />;
-      default: return <Dashboard />;
-    }
-  };
+  const PageComponent = pages[currentPage];
 
   const navItems: { id: Page; icon: string; label: string }[] = [
     { id: 'dashboard', icon: '📊', label: 'Dashboard' },
@@ -30,7 +32,8 @@ export default function App() {
     { id: 'sleep', icon: '😴', label: 'Sleep' },
     { id: 'heartrate', icon: '❤️', label: 'Heart Rate' },
     { id: 'body', icon: '⚖️', label: 'Body' },
-    { id: 'settings', icon: '⚙️', label: 'Settings' }
+    { id: 'sport', icon: '🏅', label: 'Sport' },
+    { id: 'settings', icon: '⚙️', label: 'Settings' },
   ];
 
   return (
@@ -40,7 +43,7 @@ export default function App() {
           <h1>🏃‍♂️ Zepp Life Archive</h1>
         </div>
         <div className="navbar-menu">
-          {navItems.map(item => (
+          {navItems.map((item) => (
             <button
               key={item.id}
               className={`nav-item ${currentPage === item.id ? 'active' : ''}`}
@@ -53,7 +56,18 @@ export default function App() {
       </nav>
 
       <main className="main-content">
-        {renderPage()}
+        <ErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="loading-spinner">
+                <div className="spinner"></div>
+                <p>Loading...</p>
+              </div>
+            }
+          >
+            <PageComponent />
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
       <footer className="footer">

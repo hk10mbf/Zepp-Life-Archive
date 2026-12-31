@@ -4,12 +4,7 @@ import { api } from '@/api/client';
 import SummaryCard from '@/components/cards/SummaryCard';
 import WeeklyChart from '@/components/charts/WeeklyChart';
 import { formatZeppDate } from '@/utils/dates';
-import type {
-  ActivityDay,
-  BodyMeasurement,
-  HeartRateStats,
-  SleepDay
-} from '@zepp/core';
+import type { ActivityDay, BodyMeasurement, HeartRateStats, SleepDay } from '@zepp/core';
 import './Dashboard.css';
 
 export default function Dashboard() {
@@ -54,16 +49,25 @@ export default function Dashboard() {
           title="Heart Rate"
           value={heartRate.avg_hr ? Math.round(heartRate.avg_hr) : null}
           unit="bpm"
-          subtitle={heartRate.min_hr && heartRate.max_hr ? `Range: ${Math.round(heartRate.min_hr)}-${Math.round(heartRate.max_hr)}` : 'No data today'}
+          subtitle={
+            heartRate.min_hr && heartRate.max_hr
+              ? `Range: ${Math.round(heartRate.min_hr)}-${Math.round(heartRate.max_hr)}`
+              : 'No data today'
+          }
           color="red"
         />
         <SummaryCard
           icon="😴"
           title="Sleep"
-          value={sleep.deepSleepTime && sleep.shallowSleepTime ?
-            ((sleep.deepSleepTime + sleep.shallowSleepTime) / 60).toFixed(1) : null}
+          value={
+            sleep.deepSleepTime && sleep.shallowSleepTime
+              ? ((sleep.deepSleepTime + sleep.shallowSleepTime) / 60).toFixed(1)
+              : null
+          }
           unit="hours"
-          subtitle={sleep.deepSleepTime ? `Deep: ${(sleep.deepSleepTime / 60).toFixed(1)}h` : 'Last night'}
+          subtitle={
+            sleep.deepSleepTime ? `Deep: ${(sleep.deepSleepTime / 60).toFixed(1)}h` : 'Last night'
+          }
           color="purple"
         />
         <SummaryCard
@@ -110,7 +114,9 @@ export default function Dashboard() {
                 <div className="record-icon">👟</div>
                 <div className="record-content">
                   <div className="record-label">Max Steps</div>
-                  <div className="record-value">{stats.records.maxSteps.steps?.toLocaleString()}</div>
+                  <div className="record-value">
+                    {stats.records.maxSteps.steps?.toLocaleString()}
+                  </div>
                   <div className="record-date">{formatZeppDate(stats.records.maxSteps.date)}</div>
                 </div>
               </div>
@@ -120,8 +126,12 @@ export default function Dashboard() {
                 <div className="record-icon">❤️</div>
                 <div className="record-content">
                   <div className="record-label">Lowest Resting HR</div>
-                  <div className="record-value">{Math.round(stats.records.minRestingHR.min_hr ?? 0)} bpm</div>
-                  <div className="record-date">{formatZeppDate(stats.records.minRestingHR.date)}</div>
+                  <div className="record-value">
+                    {Math.round(stats.records.minRestingHR.min_hr ?? 0)} bpm
+                  </div>
+                  <div className="record-date">
+                    {formatZeppDate(stats.records.minRestingHR.date)}
+                  </div>
                 </div>
               </div>
             )}
@@ -130,7 +140,9 @@ export default function Dashboard() {
                 <div className="record-icon">😴</div>
                 <div className="record-content">
                   <div className="record-label">Best Sleep</div>
-                  <div className="record-value">{((stats.records.bestSleep.total ?? 0) / 60).toFixed(1)}h</div>
+                  <div className="record-value">
+                    {((stats.records.bestSleep.total ?? 0) / 60).toFixed(1)}h
+                  </div>
                   <div className="record-date">{formatZeppDate(stats.records.bestSleep.date)}</div>
                 </div>
               </div>

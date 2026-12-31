@@ -1,6 +1,13 @@
 import React from 'react';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
 } from 'recharts';
 import type { ActivityDay } from '@zepp/core';
 import { formatZeppDate } from '@/utils/dates';
@@ -11,40 +18,31 @@ export interface WeeklyChartProps {
 
 export default function WeeklyChart({ data }: WeeklyChartProps) {
   if (!data || data.length === 0) {
-    return <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>No data available</div>;
+    return (
+      <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
+        No data available
+      </div>
+    );
   }
 
-  const chartData = data.map(d => ({
+  const chartData = data.map((d) => ({
     ...d,
-    dateLabel: formatZeppDate(d.date, 'EEE dd/MM')
+    dateLabel: formatZeppDate(d.date, 'EEE dd/MM'),
   }));
 
   return (
     <ResponsiveContainer width="100%" height={300}>
       <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-        <XAxis
-          dataKey="dateLabel"
-          stroke="#64748b"
-          style={{ fontSize: '12px' }}
-        />
-        <YAxis
-          yAxisId="left"
-          stroke="#3b82f6"
-          style={{ fontSize: '12px' }}
-        />
-        <YAxis
-          yAxisId="right"
-          orientation="right"
-          stroke="#f59e0b"
-          style={{ fontSize: '12px' }}
-        />
+        <XAxis dataKey="dateLabel" stroke="#64748b" style={{ fontSize: '12px' }} />
+        <YAxis yAxisId="left" stroke="#3b82f6" style={{ fontSize: '12px' }} />
+        <YAxis yAxisId="right" orientation="right" stroke="#f59e0b" style={{ fontSize: '12px' }} />
         <Tooltip
           contentStyle={{
             backgroundColor: 'white',
             border: '1px solid #e2e8f0',
             borderRadius: '8px',
-            fontSize: '12px'
+            fontSize: '12px',
           }}
         />
         <Legend />

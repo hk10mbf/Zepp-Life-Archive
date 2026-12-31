@@ -12,16 +12,17 @@ export function scanDatasetFolder(basePath: string, datasetFolder: string): Scan
     return [];
   }
 
-  const files = fs.readdirSync(folderPath)
-    .filter(file => file.endsWith('.csv'))
-    .map(file => {
+  const files = fs
+    .readdirSync(folderPath)
+    .filter((file) => file.endsWith('.csv'))
+    .map((file) => {
       const filepath = path.join(folderPath, file);
       const stats = fs.statSync(filepath);
       return {
         filename: file,
         filepath,
         size: stats.size,
-        mtime: stats.mtime
+        mtime: stats.mtime,
       };
     });
 
@@ -59,6 +60,6 @@ export function getFileStats(filepath: string): { size: number; mtime: Date; cti
   return {
     size: stats.size,
     mtime: stats.mtime,
-    ctime: stats.ctime
+    ctime: stats.ctime,
   };
 }

@@ -8,7 +8,7 @@
 import type {
   Dataset as GeneratedDataset,
   Column as GeneratedColumn,
-  DatasetsConfigFile as GeneratedDatasetsConfigFile
+  DatasetsConfigFile as GeneratedDatasetsConfigFile,
 } from './datasets.config.js';
 
 export type { GeneratedDatasetsConfigFile };

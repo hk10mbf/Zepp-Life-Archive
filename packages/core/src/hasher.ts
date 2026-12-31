@@ -6,10 +6,7 @@ import type { CsvRecord } from './types.js';
  * Calculate SHA-256 hash of a string
  */
 export function sha256(value: string): string {
-  return crypto
-    .createHash('sha256')
-    .update(value)
-    .digest('hex');
+  return crypto.createHash('sha256').update(value).digest('hex');
 }
 
 /**
@@ -17,10 +14,7 @@ export function sha256(value: string): string {
  */
 export function sha256File(filepath: string): string {
   const content = fs.readFileSync(filepath);
-  return crypto
-    .createHash('sha256')
-    .update(content)
-    .digest('hex');
+  return crypto.createHash('sha256').update(content).digest('hex');
 }
 
 /**
@@ -32,7 +26,7 @@ export function recordFingerprint(record: CsvRecord): string {
     Object.fromEntries(
       Object.keys(record)
         .sort()
-        .map(key => [key, record[key]])
+        .map((key) => [key, record[key]])
     )
   );
 
@@ -43,9 +37,7 @@ export function recordFingerprint(record: CsvRecord): string {
  * Calculate natural key hash from record
  */
 export function naturalKeyHash(record: CsvRecord, keyColumns: string[]): string {
-  const keyValues = keyColumns
-    .map(col => String(record[col] ?? ''))
-    .join('||');
+  const keyValues = keyColumns.map((col) => String(record[col] ?? '')).join('||');
 
   return sha256(keyValues);
 }

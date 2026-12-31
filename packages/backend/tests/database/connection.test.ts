@@ -120,7 +120,7 @@ async function runTests(): Promise<void> {
   console.log('saveDatabase():');
 
   await test('saves database to file', async () => {
-    const db = await getDatabase();
+    await getDatabase();
 
     // Don't insert duplicate - table already has data from previous test
     // Just verify saveDatabase works

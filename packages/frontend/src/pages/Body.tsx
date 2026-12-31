@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import {
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
 } from 'recharts';
 import { api } from '@/api/client';
 import { formatZeppDate } from '@/utils/dates';
-import SummaryCard from '@/components/cards/SummaryCard';
 import type { BodyHistoryResponse, BodyMeasurement } from '@zepp/core';
 import './Body.css';
 
@@ -43,9 +49,7 @@ export default function Body() {
   if (error) {
     return (
       <div className="body-page">
-        <div style={{ padding: '40px', textAlign: 'center', color: '#ef4444' }}>
-          Error: {error}
-        </div>
+        <div style={{ padding: '40px', textAlign: 'center', color: '#ef4444' }}>Error: {error}</div>
       </div>
     );
   }
@@ -54,10 +58,12 @@ export default function Body() {
   // API returns oldest-first; latest measurement is the last element
   const latest: BodyMeasurement = records[records.length - 1] ?? {};
 
-  const chartData = records.map(d => ({
-    ...d,
-    dateLabel: formatZeppDate(d.time ?? d.date, 'dd/MM')
-  })).reverse(); // Reverse to show oldest to newest
+  const chartData = records
+    .map((d) => ({
+      ...d,
+      dateLabel: formatZeppDate(d.time ?? d.date, 'dd/MM'),
+    }))
+    .reverse(); // Reverse to show oldest to newest
 
   const bmiCategory = (bmi: number | null | undefined): string => {
     if (bmi == null) return '';
@@ -86,7 +92,8 @@ export default function Body() {
                   <div className="measurement-label">Weight</div>
                   <div className="measurement-value">{latest.weight} kg</div>
                   <div className="measurement-date">
-                    {formatZeppDate(latest.time ?? latest.date, 'dd/MM/yyyy HH:mm') || (latest.date ?? latest.time)}
+                    {formatZeppDate(latest.time ?? latest.date, 'dd/MM/yyyy HH:mm') ||
+                      (latest.date ?? latest.time)}
                   </div>
                 </div>
               </div>
@@ -97,7 +104,8 @@ export default function Body() {
                   <div className="measurement-label">Height</div>
                   <div className="measurement-value">{latest.height} cm</div>
                   <div className="measurement-date">
-                    {formatZeppDate(latest.time ?? latest.date, 'dd/MM/yyyy HH:mm') || (latest.date ?? latest.time)}
+                    {formatZeppDate(latest.time ?? latest.date, 'dd/MM/yyyy HH:mm') ||
+                      (latest.date ?? latest.time)}
                   </div>
                 </div>
               </div>
@@ -107,9 +115,7 @@ export default function Body() {
                 <div className="measurement-content">
                   <div className="measurement-label">BMI</div>
                   <div className="measurement-value">{latest.bmi?.toFixed(1)}</div>
-                  <div className="measurement-date">
-                    {bmiCategory(latest.bmi)}
-                  </div>
+                  <div className="measurement-date">{bmiCategory(latest.bmi)}</div>
                 </div>
               </div>
             </div>
@@ -167,11 +173,7 @@ export default function Body() {
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis
-                dataKey="dateLabel"
-                stroke="#64748b"
-                style={{ fontSize: '12px' }}
-              />
+              <XAxis dataKey="dateLabel" stroke="#64748b" style={{ fontSize: '12px' }} />
               <YAxis
                 stroke="#10b981"
                 style={{ fontSize: '12px' }}
@@ -182,7 +184,7 @@ export default function Body() {
                   backgroundColor: 'white',
                   border: '1px solid #e2e8f0',
                   borderRadius: '8px',
-                  fontSize: '12px'
+                  fontSize: '12px',
                 }}
                 formatter={(value) => [(value as number) + ' kg', 'Weight']}
               />
@@ -208,11 +210,7 @@ export default function Body() {
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis
-                dataKey="dateLabel"
-                stroke="#64748b"
-                style={{ fontSize: '12px' }}
-              />
+              <XAxis dataKey="dateLabel" stroke="#64748b" style={{ fontSize: '12px' }} />
               <YAxis
                 stroke="#3b82f6"
                 style={{ fontSize: '12px' }}
@@ -223,7 +221,7 @@ export default function Body() {
                   backgroundColor: 'white',
                   border: '1px solid #e2e8f0',
                   borderRadius: '8px',
-                  fontSize: '12px'
+                  fontSize: '12px',
                 }}
                 formatter={(value) => [(value as number | undefined)?.toFixed(1), 'BMI']}
               />
@@ -260,11 +258,16 @@ export default function Body() {
               <tbody>
                 {records.slice(0, 20).map((record, idx) => (
                   <tr key={idx}>
-                    <td>{formatZeppDate(record.time ?? record.date, 'dd/MM/yyyy') || (record.date ?? record.time)}</td>
+                    <td>
+                      {formatZeppDate(record.time ?? record.date, 'dd/MM/yyyy') ||
+                        (record.date ?? record.time)}
+                    </td>
                     <td>{record.weight} kg</td>
                     <td>{(record.bmi as number | undefined)?.toFixed(1)}</td>
                     <td>{record.fatRate != null ? `${record.fatRate.toFixed(1)}%` : 'N/A'}</td>
-                    <td>{record.muscleRate != null ? `${record.muscleRate.toFixed(1)}%` : 'N/A'}</td>
+                    <td>
+                      {record.muscleRate != null ? `${record.muscleRate.toFixed(1)}%` : 'N/A'}
+                    </td>
                   </tr>
                 ))}
               </tbody>

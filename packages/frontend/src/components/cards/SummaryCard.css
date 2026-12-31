@@ -3,7 +3,9 @@
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
   border-left: 4px solid;
 }
 
@@ -12,11 +14,21 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-.summary-card-blue { border-left-color: #3b82f6; }
-.summary-card-red { border-left-color: #ef4444; }
-.summary-card-purple { border-left-color: #8b5cf6; }
-.summary-card-green { border-left-color: #10b981; }
-.summary-card-orange { border-left-color: #f59e0b; }
+.summary-card-blue {
+  border-left-color: #3b82f6;
+}
+.summary-card-red {
+  border-left-color: #ef4444;
+}
+.summary-card-purple {
+  border-left-color: #8b5cf6;
+}
+.summary-card-green {
+  border-left-color: #10b981;
+}
+.summary-card-orange {
+  border-left-color: #f59e0b;
+}
 
 .summary-card-header {
   display: flex;

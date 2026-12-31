@@ -332,19 +332,18 @@ GET /api/sport/sessions?limit=5
 
 **Response:**
 ```json
-[
-  {
-    "date": "2026-12-31",
-    "start": "06:00:00",
-    "stop": "07:15:00",
-    "sport": "running",
-    "distance": 10500,
-    "duration": 75,
-    "calories": 523,
-    "avgPace": "7:08",
-    "avgHeartRate": 145
-  }
-]
+{
+  "data": [
+    {
+      "type": 1,
+      "startTime": "2020-10-09 20:48:30+0000",
+      "sportTimeSec": 13786,
+      "distanceM": 3200,
+      "avgPacePerM": 4.306,
+      "caloriesKcal": 2
+    }
+  ]
+}
 ```
 
 ---
@@ -353,26 +352,59 @@ GET /api/sport/sessions?limit=5
 
 **GET** `/api/meta/date-range`
 
-Khoảng thời gian của dữ liệu có sẵn.
+Khoảng thời gian của dữ liệu có sẵn — trả về cả flat fields (activity, backward compatible) lẫn per-dataset ranges (`firstDate`/`lastDate`/`count`) cho `activity`, `heartRate`, `sleep`, `body`, `sport`. FE dùng các key này để chọn default date range theo last date thực của từng dataset.
 
 **Response:**
 ```json
 {
-  "activity": {
-    "first": "2021-01-01",
-    "last": "2026-12-31",
-    "count": 2189
-  },
-  "heartrate": {
-    "first": "2021-01-01",
-    "last": "2026-12-31",
-    "count": 568979
-  },
-  "sleep": {
-    "first": "2021-01-01",
-    "last": "2026-12-31",
-    "count": 2189
-  }
+  "first_date": "2021-01-01",
+  "last_date": "2026-12-31",
+  "total_days": 2189,
+  "activity":    { "firstDate": "2021-01-01", "lastDate": "2026-12-31", "count": 2189 },
+  "heartRate":   { "firstDate": "2021-01-01", "lastDate": "2022-05-15", "count": 568979 },
+  "sleep":       { "firstDate": "2021-01-01", "lastDate": "2026-12-31", "count": 2189 },
+  "body":        { "firstDate": "2020-11-10", "lastDate": "2023-05-07", "count": 10 },
+  "sport":       { "firstDate": "2020-10-09", "lastDate": "2024-05-28", "count": 12 }
+}
+```
+
+> Lưu ý: `heartRate` chỉ có data đến 2022-05-15; `sleep.date` trong DB là `DD-MM-YY` nên API normalize sang ISO.
+
+---
+
+### 12. Activity Minute Data
+
+**GET** `/api/activity/minute?date=YYYY-MM-DD`
+
+Steps theo từng phút trong ngày. `date` optional — mặc định trả về ngày mới nhất có data (minute-level chỉ cover ~2021-01 → 2022-05).
+
+**Response:**
+```json
+{
+  "date": "2022-05-15",
+  "data": [
+    { "time": "00:00", "steps": 0 },
+    { "time": "00:01", "steps": 12 }
+  ]
+}
+```
+
+---
+
+### 13. Sleep Minute Stages
+
+**GET** `/api/sleep/minutes?date=YYYY-MM-DD`
+
+Sleep stage (DEEP/LIGHT/WAKE) + heart rate theo từng phút. `date` optional — mặc định ngày mới nhất có data.
+
+**Response:**
+```json
+{
+  "date": "2022-05-16",
+  "data": [
+    { "time": "01:06", "stage": "LIGHT", "hr": 62 },
+    { "time": "01:07", "stage": "DEEP", "hr": 55 }
+  ]
 }
 ```
 

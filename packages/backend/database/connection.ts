@@ -1,12 +1,9 @@
 import initSqlJs from 'sql.js';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { ROOT_DIR, BACKEND_DIR } from '#lib/paths.js';
 import { appConfig } from '#lib/config.js';
-import type { DatasetConfig, ColumnDef } from '@zepp/core';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import type { ColumnDef } from '@zepp/core';
 
 type Database = initSqlJs.Database;
 type SqlJsStatic = initSqlJs.SqlJsStatic;

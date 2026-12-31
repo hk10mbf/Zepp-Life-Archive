@@ -19,11 +19,22 @@
     "server": "node packages/backend/dist/server/api.js",
     "frontend": "yarn workspace @zepp/frontend dev",
     "dev": "yarn build:backend && concurrently \"yarn server\" \"yarn frontend\"",
-    "start": "yarn build:backend && concurrently \"yarn server\" \"yarn workspace @zepp/frontend preview\""
+    "start": "yarn build:backend && concurrently \"yarn server\" \"yarn workspace @zepp/frontend preview\"",
+    "lint": "eslint packages --ext ts,tsx",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx,css}\" \"packages/*/*.{ts,json}\"",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,tsx,css}\" \"packages/*/*.{ts,json}\"",
+    "test:frontend": "yarn workspace @zepp/frontend test"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "concurrently": "^8.2.2",
-    "typescript": "^5.9.3"
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^3"
   },
   "engines": {
     "node": ">=22.0.0",

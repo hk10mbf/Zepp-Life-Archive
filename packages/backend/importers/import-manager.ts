@@ -8,7 +8,6 @@ import {
   logger
 } from '@zepp/core';
 import type { CsvRecord, DatasetConfig, ScannedFile, FileImportResult, DatasetImportStats } from '@zepp/core';
-import * as batchRepo from '#database/repositories/batch-repository.js';
 import * as fileRepo from '#database/repositories/file-repository.js';
 import * as conflictRepo from '#database/repositories/conflict-repository.js';
 import { resultToObject } from '#database/query-utils.js';

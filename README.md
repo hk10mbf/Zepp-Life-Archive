@@ -10,8 +10,8 @@ Convert và quản lý dữ liệu health từ Zepp Life app thành SQLite datab
 - ✅ **Batch history** - Track tất cả import batches
 - ✅ **11 datasets** - Activity, Sleep, Heart Rate, Body, Sport...
 - ✅ **Export tools** - JSON và SQL format
-- ✅ **Web Dashboard** - React UI với charts và visualizations 🎨 **NEW!**
-- ✅ **Zero build tools** - Pure JavaScript với sql.js
+- ✅ **Web Dashboard** - React + TypeScript UI với charts và visualizations 🎨
+- ✅ **TypeScript** - Full-stack typed monorepo (core/backend compile `tsc` → `dist/`)
 
 ## 🚀 Quick Start
 
@@ -86,13 +86,11 @@ zepp-life-archive/                # Monorepo root
 │   │   ├── importers/           # Import logic
 │   │   ├── exporters/           # Export tools
 │   │   └── tests/               # Backend tests
-│   ├── frontend/                 # Frontend package
-│   │   ├── src/                 # React app
-│   │   └── vite.config.js
-│   └── core/                     # Shared utilities
-│       ├── hasher.js
-│       ├── parser.js
-│       └── scanner.js
+│   ├── frontend/                 # Frontend package (React + TS)
+│   │   ├── src/                 # React app (.tsx)
+│   │   └── vite.config.ts
+│   └── core/                     # Shared utilities + types
+│       └── src/                 # hasher, parser, scanner, types
 ├── config/                       # Shared configuration
 ├── data/
 │   ├── incoming/                # CSV files to import
@@ -112,7 +110,18 @@ yarn sync            # Incremental sync (import new files)
 yarn db:info         # Show database statistics
 yarn inspect         # Inspect specific batch/file
 yarn export          # Export to JSON/SQL
-yarn test            # Run test suite (31 tests)
+yarn test            # Run backend test suite
+yarn test:frontend   # Run frontend unit tests (vitest)
+```
+
+### Build & Quality Commands
+```bash
+yarn build           # Build all: core → backend (tsc) → frontend (vite)
+yarn build:backend   # Build core + backend only
+yarn typecheck       # Type-check everything
+yarn lint            # ESLint (typescript-eslint + react-hooks)
+yarn format          # Prettier format
+yarn format:check    # Prettier check (CI)
 ```
 
 ### Web UI Commands
@@ -138,17 +147,24 @@ yarn workspace @zepp/backend test
 ## 🧪 Testing
 
 ```
-✓ core/hasher.test.js          8 tests
-✓ core/parser.test.js          7 tests
-✓ database/connection.test.js  6 tests
-✓ integration/real-data.test.js 10 tests
+✓ core/hasher.test.ts           8 tests
+✓ core/parser.test.ts           7 tests
+✓ database/connection.test.ts   6 tests
+✓ integration/real-data.test.ts 10 tests
 
-Total: 31/31 passed ✅
+Backend total: 31/31 passed ✅
+Frontend: src/utils/dates.test.ts — 6 tests (vitest) ✅
 ```
 
 **Details:** [docs/testing/TESTS_COMPLETE.md](docs/testing/TESTS_COMPLETE.md)
 
 ## 🏗️ Architecture
+
+**Yarn workspaces monorepo, TypeScript end-to-end:**
+
+- `packages/core` — shared hashing/parsing/scanning + types, compiled `tsc` → `dist/`
+- `packages/backend` — Express API + CLI + sql.js database layer, compiled `tsc` → `dist/` (ESM, `#`-prefixed import aliases)
+- `packages/frontend` — React + Vite dashboard, `@` → `src` alias, lazy-loaded pages
 
 **Append-only Data Pipeline** với:
 - SHA-256 file tracking
@@ -162,10 +178,14 @@ Total: 31/31 passed ✅
 
 ## 📦 Tech Stack
 
-- **Node.js** - Runtime
-- **sql.js 1.17.0** - SQLite (pure JavaScript, no build tools)
-- **csv-parse 5.6.0** - CSV parsing with BOM support
-- **crypto (built-in)** - SHA-256 hashing
+- **TypeScript 5.9** - Toàn bộ codebase
+- **Node.js ≥22** - Runtime (ESM)
+- **sql.js** - SQLite (pure JavaScript)
+- **Express + cors** - REST API (13 endpoints)
+- **React 18 + Vite 5 + Recharts** - Dashboard UI
+- **csv-parse** - CSV parsing với BOM support
+- **Vitest** - Frontend unit tests
+- **ESLint + Prettier** - Lint & format (xem `eslint.config.mjs`, `.prettierrc`)
 
 ## 📈 Performance
 

@@ -54,7 +54,11 @@ export default function HeartRate() {
         <p className="page-description">Monitor your heart rate trends and zones</p>
       </div>
 
-      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={90} anchorDate={defaultRange?.to} />
+      <DateRangePicker
+        onRangeChange={handleRangeChange}
+        initialPreset={90}
+        anchorDate={defaultRange?.to}
+      />
 
       {loading ? (
         <div className="loading-spinner">
@@ -62,61 +66,59 @@ export default function HeartRate() {
           <p>Loading heart rate data...</p>
         </div>
       ) : error ? (
-        <div style={{ padding: '40px', textAlign: 'center', color: '#ef4444' }}>
-          Error: {error}
-        </div>
+        <div style={{ padding: '40px', textAlign: 'center', color: '#ef4444' }}>Error: {error}</div>
       ) : (
         <>
-      {/* Summary Cards */}
-      <div className="summary-cards">
-        <SummaryCard
-          icon="❤️"
-          title="Average HR"
-          value={summary.avgHR ? Math.round(summary.avgHR) : null}
-          unit="bpm"
-          subtitle={`Across ${hrRecords.length} days`}
-          color="red"
-        />
-        <SummaryCard
-          icon="🫀"
-          title="Resting HR"
-          value={summary.avgMinHR ? Math.round(summary.avgMinHR) : null}
-          unit="bpm"
-          subtitle="Average minimum"
-          color="pink"
-        />
-        <SummaryCard
-          icon="📈"
-          title="Peak HR"
-          value={summary.maxHR ? Math.round(summary.maxHR) : null}
-          unit="bpm"
-          subtitle={`On ${formatZeppDate(summary.maxHRDate) || 'N/A'}`}
-          color="orange"
-        />
-        <SummaryCard
-          icon="📉"
-          title="Lowest HR"
-          value={summary.minHR ? Math.round(summary.minHR) : null}
-          unit="bpm"
-          subtitle={`On ${formatZeppDate(summary.minHRDate) || 'N/A'}`}
-          color="blue"
-        />
-      </div>
+          {/* Summary Cards */}
+          <div className="summary-cards">
+            <SummaryCard
+              icon="❤️"
+              title="Average HR"
+              value={summary.avgHR ? Math.round(summary.avgHR) : null}
+              unit="bpm"
+              subtitle={`Across ${hrRecords.length} days`}
+              color="red"
+            />
+            <SummaryCard
+              icon="🫀"
+              title="Resting HR"
+              value={summary.avgMinHR ? Math.round(summary.avgMinHR) : null}
+              unit="bpm"
+              subtitle="Average minimum"
+              color="pink"
+            />
+            <SummaryCard
+              icon="📈"
+              title="Peak HR"
+              value={summary.maxHR ? Math.round(summary.maxHR) : null}
+              unit="bpm"
+              subtitle={`On ${formatZeppDate(summary.maxHRDate) || 'N/A'}`}
+              color="orange"
+            />
+            <SummaryCard
+              icon="📉"
+              title="Lowest HR"
+              value={summary.minHR ? Math.round(summary.minHR) : null}
+              unit="bpm"
+              subtitle={`On ${formatZeppDate(summary.minHRDate) || 'N/A'}`}
+              color="blue"
+            />
+          </div>
 
-      {/* HR Trend Chart */}
-      <div className="heartrate-section">
-        <h2>📊 Heart Rate Trend</h2>
-        <HeartRateChart data={hrRecords} chartType="trend" />
-      </div>
+          {/* HR Trend Chart */}
+          <div className="heartrate-section">
+            <h2>📊 Heart Rate Trend</h2>
+            <HeartRateChart data={hrRecords} chartType="trend" />
+          </div>
 
-      {/* HR Zones Chart */}
-      <div className="heartrate-section">
-        <h2>🎯 Heart Rate Zones Distribution</h2>
-        <HeartRateChart data={hrRecords} chartType="zones" />
-        <div className="zones-info">
-          <p className="info-text">Distribution based on average daily heart rate</p>
-        </div>
-      </div>
+          {/* HR Zones Chart */}
+          <div className="heartrate-section">
+            <h2>🎯 Heart Rate Zones Distribution</h2>
+            <HeartRateChart data={hrRecords} chartType="zones" />
+            <div className="zones-info">
+              <p className="info-text">Distribution based on average daily heart rate</p>
+            </div>
+          </div>
         </>
       )}
     </div>

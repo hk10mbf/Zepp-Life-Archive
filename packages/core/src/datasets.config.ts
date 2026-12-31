@@ -1,22 +1,22 @@
 export interface DatasetsConfigFile {
-    datasets: Dataset[];
+  datasets: Dataset[];
 }
 
 export interface Dataset {
-    name:              string;
-    folder:            string;
-    tableName:         string;
-    description:       string;
-    columns:           Column[];
-    naturalKey:        string[];
-    timestampColumn?:  null | string;
-    timestampColumns?: string[];
+  name: string;
+  folder: string;
+  tableName: string;
+  description: string;
+  columns: Column[];
+  naturalKey: string[];
+  timestampColumn?: null | string;
+  timestampColumns?: string[];
 }
 
 export interface Column {
-    name:        string;
-    type:        SqlColumnType;
-    primaryKey?: boolean;
+  name: string;
+  type: SqlColumnType;
+  primaryKey?: boolean;
 }
 
-export type SqlColumnType = "TEXT" | "INTEGER" | "REAL";
+export type SqlColumnType = 'TEXT' | 'INTEGER' | 'REAL';

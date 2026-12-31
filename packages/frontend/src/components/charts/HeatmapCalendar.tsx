@@ -9,11 +9,15 @@ export interface HeatmapCalendarProps {
 
 export default function HeatmapCalendar({ data }: HeatmapCalendarProps) {
   if (!data || data.length === 0) {
-    return <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>No heatmap data available</div>;
+    return (
+      <div style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
+        No heatmap data available
+      </div>
+    );
   }
 
   // Find max steps to normalize colors
-  const maxSteps = Math.max(...data.map(d => (d.steps as number) || 0));
+  const maxSteps = Math.max(...data.map((d) => (d.steps as number) || 0));
 
   const getIntensityClass = (steps: number | undefined): string => {
     if (!steps || steps === 0) return 'intensity-0';

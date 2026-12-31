@@ -12,7 +12,7 @@ export interface DateRangePickerProps {
 export default function DateRangePicker({
   onRangeChange,
   initialPreset = 30,
-  anchorDate
+  anchorDate,
 }: DateRangePickerProps) {
   const [preset, setPreset] = useState(initialPreset);
   const [customMode, setCustomMode] = useState(false);
@@ -61,10 +61,7 @@ export default function DateRangePicker({
         >
           Last 90 Days
         </button>
-        <button
-          className={`preset-btn ${customMode ? 'active' : ''}`}
-          onClick={handleCustomToggle}
-        >
+        <button className={`preset-btn ${customMode ? 'active' : ''}`} onClick={handleCustomToggle}>
           Custom Range
         </button>
       </div>
@@ -73,11 +70,7 @@ export default function DateRangePicker({
         <div className="custom-range">
           <div className="date-input-group">
             <label>From:</label>
-            <input
-              type="date"
-              value={fromDate}
-              onChange={(e) => setFromDate(e.target.value)}
-            />
+            <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} />
           </div>
           <div className="date-input-group">
             <label>To:</label>
@@ -88,11 +81,7 @@ export default function DateRangePicker({
               onChange={(e) => setToDate(e.target.value)}
             />
           </div>
-          <button
-            className="apply-btn"
-            onClick={handleCustomApply}
-            disabled={!fromDate || !toDate}
-          >
+          <button className="apply-btn" onClick={handleCustomApply} disabled={!fromDate || !toDate}>
             Apply
           </button>
         </div>
