@@ -25,6 +25,12 @@ function formatResults(result) {
   });
 }
 
+// Helper function to convert API date format (YYYY-MM-DD) to DB format (DD-MM-YY)
+function convertToDBDateFormat(yyyymmdd) {
+  const [year, month, day] = yyyymmdd.split('-');
+  return `${day}-${month}-${year.slice(2)}`;
+}
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ 
@@ -39,11 +45,12 @@ app.get('/api/dashboard/summary', async (req, res) => {
   try {
     const db = await getDatabase();
     const today = new Date().toISOString().split('T')[0];
+    const todayDB = convertToDBDateFormat(today);
     
     // Get today's activity
     const activityResult = db.exec(`
       SELECT * FROM activity WHERE date = ? LIMIT 1
-    `, [today]);
+    `, [todayDB]);
     
     // Get today's average heart rate
     const hrResult = db.exec(`
@@ -54,15 +61,16 @@ app.get('/api/dashboard/summary', async (req, res) => {
         COUNT(*) as count
       FROM heartrate_auto
       WHERE date = ?
-    `, [today]);
+    `, [todayDB]);
     
     // Get last night's sleep (yesterday's date)
     const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+    const yesterdayDB = convertToDBDateFormat(yesterday);
     const sleepResult = db.exec(`
       SELECT * FROM sleep 
       WHERE date = ?
       LIMIT 1
-    `, [yesterday]);
+    `, [yesterdayDB]);
     
     // Get latest body measurement
     const bodyResult = db.exec(`
@@ -127,13 +135,15 @@ app.get('/api/activity/range', async (req, res) => {
     }
     
     const db = await getDatabase();
+    const fromDB = convertToDBDateFormat(from);
+    const toDB = convertToDBDateFormat(to);
     
     const result = db.exec(`
       SELECT date, steps, distance, runDistance, calories 
       FROM activity 
       WHERE date BETWEEN ? AND ?
       ORDER BY date ASC
-    `, [from, to]);
+    `, [fromDB, toDB]);
     
     const data = formatResults(result);
     
@@ -165,6 +175,8 @@ app.get('/api/heartrate/range', async (req, res) => {
     }
     
     const db = await getDatabase();
+    const fromDB = convertToDBDateFormat(from);
+    const toDB = convertToDBDateFormat(to);
     
     // Daily averages
     const result = db.exec(`
@@ -178,7 +190,7 @@ app.get('/api/heartrate/range', async (req, res) => {
       WHERE date BETWEEN ? AND ?
       GROUP BY date
       ORDER BY date ASC
-    `, [from, to]);
+    `, [fromDB, toDB]);
     
     const data = formatResults(result);
     
@@ -203,6 +215,8 @@ app.get('/api/sleep/range', async (req, res) => {
     }
     
     const db = await getDatabase();
+    const fromDB = convertToDBDateFormat(from);
+    const toDB = convertToDBDateFormat(to);
     
     const result = db.exec(`
       SELECT 
@@ -217,7 +231,7 @@ app.get('/api/sleep/range', async (req, res) => {
       FROM sleep
       WHERE date BETWEEN ? AND ?
       ORDER BY date ASC
-    `, [from, to]);
+    `, [fromDB, toDB]);
     
     const data = formatResults(result);
     
