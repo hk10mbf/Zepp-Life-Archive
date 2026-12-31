@@ -28,6 +28,14 @@ function countOf(result: { values: unknown[][] } | undefined): number {
 
 async function runTests(): Promise<void> {
   const dbPath = path.resolve(process.cwd(), 'data/database/zepp-life.db');
+  const incomingDir = path.resolve(process.cwd(), 'data/incoming');
+
+  // Raw CSV data and the built DB are gitignored — this integration suite
+  // only runs when real data is present (e.g. local dev, not CI).
+  if (!fs.existsSync(incomingDir)) {
+    console.log('SKIP: data/incoming/ not found — real-data integration tests require imported CSV data');
+    return;
+  }
 
   console.log('Real Data Verification:');
 
