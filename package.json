@@ -7,18 +7,23 @@
     "packages/*"
   ],
   "scripts": {
-    "sync": "node packages/backend/cli/sync.js",
-    "db:info": "node packages/backend/cli/db-info.js",
-    "inspect": "node packages/backend/cli/inspect.js",
-    "export": "node packages/backend/cli/export.js",
-    "test": "node packages/backend/tests/run-tests.js",
-    "server": "node packages/backend/server/api.js",
+    "build:core": "yarn workspace @zepp/core build",
+    "build:backend": "yarn build:core && yarn workspace @zepp/backend build",
+    "build": "yarn build:backend && yarn workspace @zepp/frontend build",
+    "typecheck": "yarn build:backend && yarn workspace @zepp/frontend typecheck",
+    "sync": "node packages/backend/dist/cli/sync.js",
+    "db:info": "node packages/backend/dist/cli/db-info.js",
+    "inspect": "node packages/backend/dist/cli/inspect.js",
+    "export": "node packages/backend/dist/cli/export.js",
+    "test": "node packages/backend/dist/tests/run-tests.js",
+    "server": "node packages/backend/dist/server/api.js",
     "frontend": "yarn workspace @zepp/frontend dev",
-    "dev": "concurrently \"yarn server\" \"yarn frontend\"",
-    "build": "yarn workspace @zepp/frontend build"
+    "dev": "yarn build:backend && concurrently \"yarn server\" \"yarn frontend\"",
+    "start": "yarn build:backend && concurrently \"yarn server\" \"yarn workspace @zepp/frontend preview\""
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=22.0.0",
@@ -30,7 +35,8 @@
     "health-data",
     "archive",
     "monorepo",
-    "sqlite"
+    "sqlite",
+    "typescript"
   ],
   "author": "",
   "license": "MIT"
