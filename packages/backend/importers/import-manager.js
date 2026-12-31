@@ -1,7 +1,5 @@
 const { getDatabase, saveDatabase } = require('../database/connection');
-const { sha256File, recordFingerprint, naturalKeyHash } = require('../core/hasher');
-const { parseCSV, validateRecord } = require('../core/parser');
-const logger = require('../core/logger');
+const { sha256File, recordFingerprint, naturalKeyHash, parseCSV, validateRecord, logger } = require('@zepp/core');
 const batchRepo = require('../database/repositories/batch-repository');
 const fileRepo = require('../database/repositories/file-repository');
 const conflictRepo = require('../database/repositories/conflict-repository');

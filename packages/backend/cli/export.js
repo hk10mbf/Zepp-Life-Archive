@@ -4,9 +4,10 @@ const path = require('path');
 const { closeDatabase } = require('../database/connection');
 const { exportAllToJSON } = require('../exporters/json-exporter');
 const { exportAllToSQL, exportAllToSingleSQL } = require('../exporters/sql-exporter');
+const paths = require('../lib/paths');
 
-const config = require('../../config/default.json');
-const datasetsConfig = require('../../config/datasets.json');
+const config = require(path.join(paths.CONFIG_DIR, 'default.json'));
+const datasetsConfig = require(path.join(paths.CONFIG_DIR, 'datasets.json'));
 
 async function exportData() {
   console.log('\n╔════════════════════════════════════════════════════════════════╗');

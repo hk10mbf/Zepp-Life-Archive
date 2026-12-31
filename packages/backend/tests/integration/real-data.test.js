@@ -1,7 +1,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { getDatabase, closeDatabase } = require('../../src/database/connection');
+const { getDatabase, closeDatabase } = require('../../database/connection');
 
 console.log('Testing Real Data Integration...');
 

@@ -55,8 +55,8 @@ async function getDatabase() {
 async function saveDatabase() {
   if (!dbInstance) return;
   
-  const config = require('../../config/default.json');
-  const dbPath = path.resolve(process.cwd(), config.database.path);
+  const config = require(path.join(paths.CONFIG_DIR, 'default.json'));
+  const dbPath = path.resolve(paths.ROOT_DIR, config.database.path);
   
   const data = dbInstance.export();
   const buffer = Buffer.from(data);

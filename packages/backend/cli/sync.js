@@ -2,13 +2,13 @@
 
 const path = require('path');
 const { initializeDatabase, createDataTable, closeDatabase } = require('../database/connection');
-const { scanAllDatasets } = require('../core/scanner');
+const { scanAllDatasets, logger } = require('@zepp/core');
 const { importDataset } = require('../importers/import-manager');
 const batchRepo = require('../database/repositories/batch-repository');
-const logger = require('../core/logger');
+const paths = require('../lib/paths');
 
-const config = require('../../config/default.json');
-const datasetsConfig = require('../../config/datasets.json');
+const config = require(path.join(paths.CONFIG_DIR, 'default.json'));
+const datasetsConfig = require(path.join(paths.CONFIG_DIR, 'datasets.json'));
 
 async function sync() {
   logger.step('Zepp Life Archive - Incremental Sync');

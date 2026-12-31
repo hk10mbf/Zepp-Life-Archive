@@ -1,7 +1,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { parseCSV, validateRecord } = require('../../src/core/parser');
+const { parseCSV, validateRecord } = require('@zepp/core');
 
 console.log('Testing Parser module...');
 

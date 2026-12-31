@@ -1,7 +1,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { getDatabase, initializeDatabase, createDataTable, closeDatabase, saveDatabase } = require('../../src/database/connection');
+const { getDatabase, initializeDatabase, createDataTable, closeDatabase, saveDatabase } = require('../../database/connection');
 
 console.log('Testing Database Connection...');
 

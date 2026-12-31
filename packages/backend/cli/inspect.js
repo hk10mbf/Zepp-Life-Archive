@@ -1,13 +1,11 @@
 #!/usr/bin/env node
 
 const path = require('path');
-const { scanAllDatasets } = require('../core/scanner');
-const { sha256File } = require('../core/hasher');
-const { parseCSV } = require('../core/parser');
-const logger = require('../core/logger');
+const { scanAllDatasets, sha256File, parseCSV, logger } = require('@zepp/core');
+const paths = require('../lib/paths');
 
-const config = require('../../config/default.json');
-const datasetsConfig = require('../../config/datasets.json');
+const config = require(path.join(paths.CONFIG_DIR, 'default.json'));
+const datasetsConfig = require(path.join(paths.CONFIG_DIR, 'datasets.json'));
 
 function inspect() {
   logger.step('Zepp Life Data Inspector');

@@ -1,4 +1,4 @@
-const { sha256, sha256File, recordFingerprint, naturalKeyHash } = require('../../src/core/hasher');
+const { sha256, sha256File, recordFingerprint, naturalKeyHash } = require('@zepp/core');
 
 console.log('Testing Hasher module...\n');
 
