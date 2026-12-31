@@ -34,3 +34,6 @@ Thumbs.db
 # TypeScript build output
 dist/
 *.tsbuildinfo
+
+# Agent task artifacts
+.agents/
