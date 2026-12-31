@@ -1,0 +1,124 @@
+import React, { useState, useCallback } from 'react';
+import { format, subDays } from 'date-fns';
+import { api } from '../api/client';
+import SummaryCard from '../components/cards/SummaryCard';
+import HeartRateChart from '../components/charts/HeartRateChart';
+import DateRangePicker from '../components/filters/DateRangePicker';
+import './HeartRate.css';
+
+export default function HeartRate() {
+  const [dateRange, setDateRange] = useState({
+    from: format(subDays(new Date(), 29), 'yyyy-MM-dd'),
+    to: format(new Date(), 'yyyy-MM-dd')
+  });
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const loadData = useCallback(async (from, to) => {
+    try {
+      setLoading(true);
+      setError(null);
+      const result = await api.getHeartRateRange(from, to);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    loadData(dateRange.from, dateRange.to);
+  }, [dateRange, loadData]);
+
+  const handleRangeChange = (from, to) => {
+    setDateRange({ from, to });
+  };
+
+  if (loading) {
+    return (
+      <div className="heartrate-page loading">
+        <div className="loading-spinner">
+          <div className="spinner"></div>
+          <p>Loading heart rate data...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="heartrate-page">
+        <div style={{ padding: '40px', textAlign: 'center', color: '#ef4444' }}>
+          Error: {error}
+        </div>
+      </div>
+    );
+  }
+
+  const hrRecords = data?.data || [];
+  const summary = data?.summary || {};
+
+  return (
+    <div className="heartrate-page">
+      <div className="page-header">
+        <h1>❤️ Heart Rate</h1>
+        <p className="page-description">Monitor your heart rate trends and zones</p>
+      </div>
+
+      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={30} />
+
+      {/* Summary Cards */}
+      <div className="summary-cards">
+        <SummaryCard
+          icon="❤️"
+          title="Average HR"
+          value={summary.avgHR ? Math.round(summary.avgHR) : null}
+          unit="bpm"
+          subtitle={`Across ${hrRecords.length} days`}
+          color="red"
+        />
+        <SummaryCard
+          icon="🫀"
+          title="Resting HR"
+          value={summary.avgMinHR ? Math.round(summary.avgMinHR) : null}
+          unit="bpm"
+          subtitle="Average minimum"
+          color="pink"
+        />
+        <SummaryCard
+          icon="📈"
+          title="Peak HR"
+          value={summary.maxHR ? Math.round(summary.maxHR) : null}
+          unit="bpm"
+          subtitle={`On ${summary.maxHRDate || 'N/A'}`}
+          color="orange"
+        />
+        <SummaryCard
+          icon="📉"
+          title="Lowest HR"
+          value={summary.minHR ? Math.round(summary.minHR) : null}
+          unit="bpm"
+          subtitle={`On ${summary.minHRDate || 'N/A'}`}
+          color="blue"
+        />
+      </div>
+
+      {/* HR Trend Chart */}
+      <div className="heartrate-section">
+        <h2>📊 Heart Rate Trend</h2>
+        <HeartRateChart data={hrRecords} chartType="trend" />
+      </div>
+
+      {/* HR Zones Chart */}
+      <div className="heartrate-section">
+        <h2>🎯 Heart Rate Zones Distribution</h2>
+        <HeartRateChart data={hrRecords} chartType="zones" />
+        <div className="zones-info">
+          <p className="info-text">Distribution based on average daily heart rate</p>
+        </div>
+      </div>
+    </div>
+  );
+}

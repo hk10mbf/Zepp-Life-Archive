@@ -1,0 +1,96 @@
+.heatmap-calendar {
+  margin-top: 20px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border: 1px solid #e2e8f0;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1;
+}
+
+.cell-date {
+  font-size: 11px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.intensity-0 {
+  background-color: #f1f5f9;
+}
+
+.intensity-1 {
+  background-color: #dbeafe;
+}
+
+.intensity-2 {
+  background-color: #bfdbfe;
+}
+
+.intensity-3 {
+  background-color: #93c5fd;
+}
+
+.intensity-4 {
+  background-color: #60a5fa;
+}
+
+.intensity-5 {
+  background-color: #3b82f6;
+}
+
+.intensity-5 .cell-date {
+  color: white;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.legend-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.legend-gradient {
+  display: flex;
+  gap: 2px;
+}
+
+.legend-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .heatmap-grid {
+    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+    gap: 3px;
+  }
+
+  .cell-date {
+    font-size: 10px;
+  }
+}
