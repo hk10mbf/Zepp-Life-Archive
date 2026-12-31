@@ -10,10 +10,12 @@ Convert và quản lý dữ liệu health từ Zepp Life app thành SQLite datab
 - ✅ **Batch history** - Track tất cả import batches
 - ✅ **11 datasets** - Activity, Sleep, Heart Rate, Body, Sport...
 - ✅ **Export tools** - JSON và SQL format
+- ✅ **Web Dashboard** - React UI với charts và visualizations 🎨 **NEW!**
 - ✅ **Zero build tools** - Pure JavaScript với sql.js
 
 ## 🚀 Quick Start
 
+### CLI Usage
 ```bash
 # 1. Install dependencies
 npm install
@@ -27,7 +29,22 @@ npm run sync
 npm run db:info
 ```
 
-**Chi tiết:** [QUICK_START.md](QUICK_START.md)
+### Web Dashboard (NEW! 🎨)
+```bash
+# 1. Start backend
+npm run server
+# → Backend running on http://localhost:3000
+
+# 2. Start frontend (new terminal)
+cd frontend
+npm run dev
+# → Frontend running on http://localhost:5173
+
+# 3. Open browser
+# → http://localhost:5173
+```
+
+**Chi tiết:** [START_WEB.md](START_WEB.md) | [WEB_UI_GUIDE.md](WEB_UI_GUIDE.md)
 
 ## 📊 Current Status
 
@@ -73,6 +90,7 @@ zepp-life-archive/
 
 ## 🛠️ Commands
 
+### CLI Commands
 ```bash
 npm run sync      # Incremental sync (import new files)
 npm run db:info   # Show database statistics
@@ -80,6 +98,18 @@ npm run inspect   # Inspect specific batch/file
 npm run export    # Export to JSON/SQL
 npm test          # Run test suite (31 tests)
 ```
+
+### Web UI Commands
+```bash
+npm run server              # Start backend API (port 3000)
+cd frontend && npm run dev  # Start frontend UI (port 5173)
+
+# Or use batch files (Windows):
+start-backend.bat   # Terminal 1
+start-frontend.bat  # Terminal 2
+```
+
+**Web UI:** http://localhost:5173 (after starting both servers)
 
 ## 🧪 Testing
 

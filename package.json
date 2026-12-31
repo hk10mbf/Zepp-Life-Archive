@@ -14,7 +14,11 @@
     "db:info": "node src/cli/db-info.js",
     "test": "node tests/run-tests.js",
     "test:unit": "node tests/run-tests.js",
-    "test:integration": "node tests/integration/full-workflow.test.js"
+    "test:integration": "node tests/integration/full-workflow.test.js",
+    "server": "node src/server/api.js",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build"
   },
   "keywords": [
     "zepp-life",
@@ -30,7 +34,9 @@
     "node": ">=14.0.0"
   },
   "dependencies": {
+    "cors": "^2.8.6",
     "csv-parse": "^5.5.0",
+    "express": "^5.3.0",
     "sql.js": "^1.17.0"
   }
 }
