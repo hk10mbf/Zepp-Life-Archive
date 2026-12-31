@@ -8,9 +8,11 @@ import DateRangePicker from '../components/filters/DateRangePicker';
 import './Activity.css';
 
 export default function Activity() {
+  // Default to last 90 days of actual data in DB (2021-01-01 to 2026-12-31)
+  // Using hardcoded range to avoid "No data" issue when today's date is outside data range
   const [dateRange, setDateRange] = useState({
-    from: format(subDays(new Date(), 29), 'yyyy-MM-dd'),
-    to: format(new Date(), 'yyyy-MM-dd')
+    from: '2026-10-02',  // Last 90 days before 2026-12-31
+    to: '2026-12-31'     // Last date in database
   });
   const [data, setData] = useState(null);
   const [heatmapData, setHeatmapData] = useState(null);
