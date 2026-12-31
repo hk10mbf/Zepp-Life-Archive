@@ -17,34 +17,35 @@ Convert và quản lý dữ liệu health từ Zepp Life app thành SQLite datab
 
 ### CLI Usage
 ```bash
-# 1. Install dependencies
-npm install
+# 1. Install dependencies (Yarn workspaces)
+yarn install
 
 # 2. Copy CSV files vào data/incoming/zepp-life/[DATASET]/
 
 # 3. Run sync
-npm run sync
+yarn sync
 
 # 4. View database info
-npm run db:info
+yarn db:info
 ```
 
 ### Web Dashboard (NEW! 🎨)
 ```bash
-# 1. Start backend
-npm run server
-# → Backend running on http://localhost:3000
+# Start both backend + frontend
+yarn dev
 
-# 2. Start frontend (new terminal)
-cd frontend
-npm run dev
-# → Frontend running on http://localhost:5173
+# Or separately:
+# Terminal 1: Backend
+yarn server
 
-# 3. Open browser
+# Terminal 2: Frontend
+yarn frontend
+
+# Open browser
 # → http://localhost:5173
 ```
 
-**Chi tiết:** [START_WEB.md](START_WEB.md) | [WEB_UI_GUIDE.md](WEB_UI_GUIDE.md)
+**Chi tiết:** [START_WEB.md](START_WEB.md) | [MONOREPO_COMPLETE.md](MONOREPO_COMPLETE.md)
 
 ## 📊 Current Status
 
@@ -69,47 +70,64 @@ Browse all docs: **[docs/](docs/)**
 ## 📂 Project Structure
 
 ```
-zepp-life-archive/
-├── config/              # Dataset configurations
+zepp-life-archive/                # Monorepo root
+├── node_modules/                 # Shared dependencies (Yarn workspaces)
+├── packages/
+│   ├── backend/                  # Backend package
+│   │   ├── server/              # Express API
+│   │   ├── cli/                 # CLI tools
+│   │   ├── database/            # Database layer
+│   │   ├── importers/           # Import logic
+│   │   ├── exporters/           # Export tools
+│   │   └── tests/               # Backend tests
+│   ├── frontend/                 # Frontend package
+│   │   ├── src/                 # React app
+│   │   └── vite.config.js
+│   └── core/                     # Shared utilities
+│       ├── hasher.js
+│       ├── parser.js
+│       └── scanner.js
+├── config/                       # Shared configuration
 ├── data/
-│   ├── incoming/        # CSV files to import
-│   ├── database/        # SQLite database
-│   └── exports/         # Exported data
-├── src/
-│   ├── cli/            # Command-line tools
-│   ├── core/           # Core modules (hasher, parser, scanner)
-│   ├── database/       # Database layer (connection, repositories)
-│   ├── importers/      # Import manager
-│   └── exporters/      # Export tools
-├── tests/              # Test suites (31 tests)
-└── docs/               # Documentation
-    ├── architecture/   # System architecture
-    ├── implementation/ # Implementation details
-    └── testing/        # Test documentation
+│   ├── incoming/                # CSV files to import
+│   ├── database/                # SQLite database
+│   └── exports/                 # Exported data
+├── docs/                        # Documentation
+├── package.json                 # Root workspace
+├── yarn.lock                    # Dependency pinning
+└── README.md
 ```
 
 ## 🛠️ Commands
 
-### CLI Commands
+### CLI Commands (Yarn Workspaces)
 ```bash
-npm run sync      # Incremental sync (import new files)
-npm run db:info   # Show database statistics
-npm run inspect   # Inspect specific batch/file
-npm run export    # Export to JSON/SQL
-npm test          # Run test suite (31 tests)
+yarn sync            # Incremental sync (import new files)
+yarn db:info         # Show database statistics
+yarn inspect         # Inspect specific batch/file
+yarn export          # Export to JSON/SQL
+yarn test            # Run test suite (31 tests)
 ```
 
 ### Web UI Commands
 ```bash
-npm run server              # Start backend API (port 3000)
-cd frontend && npm run dev  # Start frontend UI (port 5173)
-
-# Or use batch files (Windows):
-start-backend.bat   # Terminal 1
-start-frontend.bat  # Terminal 2
+yarn dev             # Start both backend + frontend 🎉
+yarn server          # Start backend API only (port 3000)
+yarn frontend        # Start frontend only (port 5173)
+yarn build           # Build frontend for production
 ```
 
-**Web UI:** http://localhost:5173 (after starting both servers)
+### Workspace Commands
+```bash
+# Install to specific package
+yarn workspace @zepp/frontend add recharts
+yarn workspace @zepp/backend add express
+
+# Run command in workspace
+yarn workspace @zepp/backend test
+```
+
+**Web UI:** http://localhost:5173 (after `yarn dev`)
 
 ## 🧪 Testing
 

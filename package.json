@@ -2,41 +2,36 @@
   "name": "zepp-life-archive",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal health data archive for Zepp Life - Append-only Data Pipeline",
-  "main": "src/index.js",
-  "type": "commonjs",
+  "description": "Personal health data archive for Zepp Life - Monorepo",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "inspect": "node src/cli/inspect.js",
-    "sync": "node src/cli/sync.js",
-    "export": "node src/cli/export.js",
-    "backup": "node src/cli/backup.js",
-    "restore": "node src/cli/restore.js",
-    "db:info": "node src/cli/db-info.js",
-    "test": "node tests/run-tests.js",
-    "test:unit": "node tests/run-tests.js",
-    "test:integration": "node tests/integration/full-workflow.test.js",
-    "server": "node src/server/api.js",
-    "frontend:install": "cd frontend && npm install",
-    "frontend:dev": "cd frontend && npm run dev",
-    "frontend:build": "cd frontend && npm run build"
+    "sync": "node packages/backend/cli/sync.js",
+    "db:info": "node packages/backend/cli/db-info.js",
+    "inspect": "node packages/backend/cli/inspect.js",
+    "export": "node packages/backend/cli/export.js",
+    "test": "node packages/backend/tests/run-tests.js",
+    "server": "node packages/backend/server/api.js",
+    "frontend": "yarn workspace @zepp/frontend dev",
+    "dev": "concurrently \"yarn server\" \"yarn frontend\"",
+    "build": "yarn workspace @zepp/frontend build"
   },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "yarn": ">=1.22.0"
+  },
+  "packageManager": "yarn@1.22.22",
   "keywords": [
     "zepp-life",
     "health-data",
     "archive",
-    "append-only",
-    "sqlite",
-    "encryption"
+    "monorepo",
+    "sqlite"
   ],
   "author": "",
-  "license": "MIT",
-  "engines": {
-    "node": ">=14.0.0"
-  },
-  "dependencies": {
-    "cors": "^2.8.6",
-    "csv-parse": "^5.5.0",
-    "express": "^5.3.0",
-    "sql.js": "^1.17.0"
-  }
+  "license": "MIT"
 }

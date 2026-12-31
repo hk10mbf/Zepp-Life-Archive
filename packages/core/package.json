@@ -2,12 +2,13 @@
   "name": "@zepp/core",
   "version": "1.0.0",
   "private": true,
-  "description": "Shared utilities and types",
+  "description": "Shared utilities and logic",
   "main": "index.js",
-  "dependencies": {},
   "exports": {
+    ".": "./index.js",
     "./hasher": "./hasher.js",
     "./parser": "./parser.js",
+    "./scanner": "./scanner.js",
     "./logger": "./logger.js"
   }
 }

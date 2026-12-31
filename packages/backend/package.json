@@ -5,6 +5,7 @@
   "description": "Backend API & CLI tools",
   "main": "server/api.js",
   "dependencies": {
+    "@zepp/core": "*",
     "express": "^5.0.0",
     "cors": "^2.8.5",
     "sql.js": "1.17.0",
@@ -13,6 +14,7 @@
   "scripts": {
     "start": "node server/api.js",
     "sync": "node cli/sync.js",
+    "db:info": "node cli/db-info.js",
     "test": "node tests/run-tests.js"
   }
 }
