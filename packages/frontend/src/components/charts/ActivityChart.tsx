@@ -26,7 +26,7 @@ export default function ActivityChart({ data, metric = 'steps' }: ActivityChartP
 
   const chartData = data.map(d => ({
     ...d,
-    dateLabel: formatZeppDate(d.date, 'MM/dd'),
+    dateLabel: formatZeppDate(d.date, 'dd/MM'),
     distance: d.distance ? (d.distance as number) / 1000 : 0 // Convert to km
   }));
 

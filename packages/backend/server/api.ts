@@ -12,6 +12,7 @@ import type {
   DailyHeartRate,
   DashboardSummary,
   DateRangeResponse,
+  DateRangesResponse,
   HealthResponse,
   HeartRateRangeResponse,
   SleepDay,
@@ -227,7 +228,33 @@ app.get('/api/heartrate/range', async (req: Request, res: Response) => {
 
     const data = formatResults(result) as DailyHeartRate[];
 
-    const response: HeartRateRangeResponse = { from, to, data };
+    const avg = (vals: (number | undefined)[]) => {
+      const nums = vals.filter((v): v is number => v != null);
+      return nums.length ? nums.reduce((s, v) => s + v, 0) / nums.length : undefined;
+    };
+
+    const maxRow = data.reduce<DailyHeartRate | undefined>(
+      (best, d) => (!best || (d.max_hr ?? 0) > (best.max_hr ?? 0) ? d : best),
+      undefined
+    );
+    const minRow = data.reduce<DailyHeartRate | undefined>(
+      (best, d) => (!best || (d.min_hr ?? Infinity) < (best.min_hr ?? Infinity) ? d : best),
+      undefined
+    );
+
+    const response: HeartRateRangeResponse = {
+      from,
+      to,
+      data,
+      summary: {
+        avgHR: avg(data.map(d => d.avg_hr)),
+        avgMinHR: avg(data.map(d => d.min_hr)),
+        maxHR: maxRow?.max_hr,
+        minHR: minRow?.min_hr,
+        maxHRDate: maxRow?.date,
+        minHRDate: minRow?.date
+      }
+    };
     res.json(response);
   } catch (error) {
     console.error('Error fetching heart rate range:', error);
@@ -420,11 +447,12 @@ app.get('/api/sport/sessions', async (req: Request, res: Response) => {
   }
 });
 
-// 10. Date range info - Get available data range
+// 10. Date range info - Get available data range (per dataset)
 app.get('/api/meta/date-range', async (_req: Request, res: Response) => {
   try {
     const db = await getDatabase();
 
+    // Flat activity range (backwards compatible)
     const result = db.exec(`
       SELECT
         MIN(date) as first_date,
@@ -436,7 +464,40 @@ app.get('/api/meta/date-range', async (_req: Request, res: Response) => {
     const dateRange =
       (formatResults(result)[0] as unknown as DateRangeResponse | undefined) ?? null;
 
-    res.json(dateRange);
+    // Per-dataset ranges. Column/expression differs per table:
+    //   activity.date, heartrate_auto.date -> YYYY-MM-DD
+    //   sleep.date                        -> DD-MM-YY (normalize to ISO)
+    //   body.time, sport.startTime        -> 'YYYY-MM-DD HH:mm:ss+0000' (date prefix)
+    const datasetRange = (sql: string) => {
+      const r = db.exec(sql);
+      const row = formatResults(r)[0] as
+        | { firstDate?: string; lastDate?: string; count?: number }
+        | undefined;
+      return row ?? {};
+    };
+
+    const response: DateRangesResponse = {
+      first_date: dateRange?.first_date ?? null,
+      last_date: dateRange?.last_date ?? null,
+      total_days: dateRange?.total_days ?? null,
+      activity: datasetRange(`
+        SELECT MIN(date) AS firstDate, MAX(date) AS lastDate, COUNT(*) AS count
+        FROM activity`),
+      heartRate: datasetRange(`
+        SELECT MIN(date) AS firstDate, MAX(date) AS lastDate, COUNT(*) AS count
+        FROM heartrate_auto`),
+      sleep: datasetRange(`
+        SELECT MIN(${SLEEP_ISO_DATE}) AS firstDate, MAX(${SLEEP_ISO_DATE}) AS lastDate, COUNT(*) AS count
+        FROM sleep`),
+      body: datasetRange(`
+        SELECT MIN(substr(time,1,10)) AS firstDate, MAX(substr(time,1,10)) AS lastDate, COUNT(*) AS count
+        FROM body`),
+      sport: datasetRange(`
+        SELECT MIN(substr(startTime,1,10)) AS firstDate, MAX(substr(startTime,1,10)) AS lastDate, COUNT(*) AS count
+        FROM sport`)
+    };
+
+    res.json(response);
   } catch (error) {
     console.error('Error fetching date range:', error);
     res.status(500).json({ error: (error as Error).message });

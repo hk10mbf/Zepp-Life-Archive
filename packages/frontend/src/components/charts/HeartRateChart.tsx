@@ -29,7 +29,7 @@ export default function HeartRateChart({ data, chartType = 'trend' }: HeartRateC
   if (chartType === 'trend') {
     const chartData = data.map(d => ({
       ...d,
-      dateLabel: formatZeppDate(d.date, 'MM/dd')
+      dateLabel: formatZeppDate(d.date, 'dd/MM')
     }));
 
     return (

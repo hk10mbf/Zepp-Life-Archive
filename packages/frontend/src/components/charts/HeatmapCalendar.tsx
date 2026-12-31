@@ -1,7 +1,7 @@
 import React from 'react';
 import './HeatmapCalendar.css';
 import type { ActivityDay } from '@zepp/core';
-import { parseZeppDate } from '@/utils/dates';
+import { formatZeppDate, parseZeppDate } from '@/utils/dates';
 
 export interface HeatmapCalendarProps {
   data: ActivityDay[];
@@ -32,7 +32,7 @@ export default function HeatmapCalendar({ data }: HeatmapCalendarProps) {
           <div
             key={day.date}
             className={`heatmap-cell ${getIntensityClass(day.steps as number | undefined)}`}
-            title={`${day.date}: ${((day.steps as number) || 0).toLocaleString()} steps`}
+            title={`${formatZeppDate(day.date)}: ${((day.steps as number) || 0).toLocaleString()} steps`}
           >
             <span className="cell-date">{parseZeppDate(day.date)?.getDate() ?? ''}</span>
           </div>

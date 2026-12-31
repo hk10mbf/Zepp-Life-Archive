@@ -26,8 +26,8 @@ export function parseZeppDate(value?: string | null): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** Format a Zepp date/datetime value; returns '' when unparseable. */
-export function formatZeppDate(value: string | null | undefined, fmt = 'MM/dd'): string {
+/** Format a Zepp date/datetime value (dd/MM/yyyy); returns '' when unparseable. */
+export function formatZeppDate(value: string | null | undefined, fmt = 'dd/MM/yyyy'): string {
   const d = parseZeppDate(value);
   return d ? format(d, fmt) : '';
 }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '@/api/client';
+import { formatZeppDate } from '@/utils/dates';
 import type { DateRangesResponse, StatsOverview } from '@zepp/core';
 import './Settings.css';
 
@@ -66,7 +67,7 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Activity Data:</span>
                 <span className="info-value">
-                  {dateRanges.activity.firstDate} - {dateRanges.activity.lastDate}
+                  {formatZeppDate(dateRanges.activity.firstDate)} - {formatZeppDate(dateRanges.activity.lastDate)}
                 </span>
               </div>
               <div className="info-item">
@@ -80,7 +81,7 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Heart Rate Data:</span>
                 <span className="info-value">
-                  {dateRanges.heartRate.firstDate} - {dateRanges.heartRate.lastDate}
+                  {formatZeppDate(dateRanges.heartRate.firstDate)} - {formatZeppDate(dateRanges.heartRate.lastDate)}
                 </span>
               </div>
               <div className="info-item">
@@ -94,7 +95,7 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Sleep Data:</span>
                 <span className="info-value">
-                  {dateRanges.sleep.firstDate} - {dateRanges.sleep.lastDate}
+                  {formatZeppDate(dateRanges.sleep.firstDate)} - {formatZeppDate(dateRanges.sleep.lastDate)}
                 </span>
               </div>
               <div className="info-item">
@@ -108,7 +109,7 @@ export default function Settings() {
               <div className="info-item">
                 <span className="info-label">Body Data:</span>
                 <span className="info-value">
-                  {dateRanges.body.firstDate} - {dateRanges.body.lastDate}
+                  {formatZeppDate(dateRanges.body.firstDate)} - {formatZeppDate(dateRanges.body.lastDate)}
                 </span>
               </div>
               <div className="info-item">

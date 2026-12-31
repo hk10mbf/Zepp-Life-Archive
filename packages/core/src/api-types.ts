@@ -186,12 +186,13 @@ export interface DatasetDateRange {
 
 /**
  * /api/meta/date-range response.
- * Currently returns flat DateRangeResponse fields; per-dataset keys
- * are optional for forward compatibility with the Settings UI.
+ * Flat fields describe the activity table (backwards compatible);
+ * per-dataset keys carry each table's own range for UI defaults.
  */
 export interface DateRangesResponse extends DateRangeResponse {
   activity?: DatasetDateRange;
   heartRate?: DatasetDateRange;
   sleep?: DatasetDateRange;
   body?: DatasetDateRange;
+  sport?: DatasetDateRange;
 }

@@ -5,22 +5,28 @@ import './DateRangePicker.css';
 export interface DateRangePickerProps {
   onRangeChange: (from: string, to: string) => void;
   initialPreset?: number;
+  /** ISO date presets count back from (defaults to today). Use the dataset's last data date. */
+  anchorDate?: string;
 }
 
 export default function DateRangePicker({
   onRangeChange,
-  initialPreset = 30
+  initialPreset = 30,
+  anchorDate
 }: DateRangePickerProps) {
   const [preset, setPreset] = useState(initialPreset);
   const [customMode, setCustomMode] = useState(false);
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
 
+  const endDate = anchorDate ? new Date(`${anchorDate}T00:00:00`) : new Date();
+  const maxDate = format(endDate, 'yyyy-MM-dd');
+
   const handlePresetChange = (days: number) => {
     setPreset(days);
     setCustomMode(false);
-    const to = format(new Date(), 'yyyy-MM-dd');
-    const from = format(subDays(new Date(), days - 1), 'yyyy-MM-dd');
+    const to = maxDate;
+    const from = format(subDays(endDate, days - 1), 'yyyy-MM-dd');
     onRangeChange(from, to);
   };
 
@@ -78,7 +84,7 @@ export default function DateRangePicker({
             <input
               type="date"
               value={toDate}
-              max={format(new Date(), 'yyyy-MM-dd')}
+              max={maxDate}
               onChange={(e) => setToDate(e.target.value)}
             />
           </div>

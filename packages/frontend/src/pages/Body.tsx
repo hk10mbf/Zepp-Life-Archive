@@ -56,7 +56,7 @@ export default function Body() {
 
   const chartData = records.map(d => ({
     ...d,
-    dateLabel: formatZeppDate(d.time ?? d.date, 'MM/dd')
+    dateLabel: formatZeppDate(d.time ?? d.date, 'dd/MM')
   })).reverse(); // Reverse to show oldest to newest
 
   const bmiCategory = (bmi: number | null | undefined): string => {
@@ -86,7 +86,7 @@ export default function Body() {
                   <div className="measurement-label">Weight</div>
                   <div className="measurement-value">{latest.weight} kg</div>
                   <div className="measurement-date">
-                    {formatZeppDate(latest.time ?? latest.date, 'yyyy-MM-dd HH:mm') || (latest.date ?? latest.time)}
+                    {formatZeppDate(latest.time ?? latest.date, 'dd/MM/yyyy HH:mm') || (latest.date ?? latest.time)}
                   </div>
                 </div>
               </div>
@@ -97,7 +97,7 @@ export default function Body() {
                   <div className="measurement-label">Height</div>
                   <div className="measurement-value">{latest.height} cm</div>
                   <div className="measurement-date">
-                    {formatZeppDate(latest.time ?? latest.date, 'yyyy-MM-dd HH:mm') || (latest.date ?? latest.time)}
+                    {formatZeppDate(latest.time ?? latest.date, 'dd/MM/yyyy HH:mm') || (latest.date ?? latest.time)}
                   </div>
                 </div>
               </div>
@@ -260,7 +260,7 @@ export default function Body() {
               <tbody>
                 {records.slice(0, 20).map((record, idx) => (
                   <tr key={idx}>
-                    <td>{formatZeppDate(record.time ?? record.date, 'yyyy-MM-dd') || (record.date ?? record.time)}</td>
+                    <td>{formatZeppDate(record.time ?? record.date, 'dd/MM/yyyy') || (record.date ?? record.time)}</td>
                     <td>{record.weight} kg</td>
                     <td>{(record.bmi as number | undefined)?.toFixed(1)}</td>
                     <td>{record.fatRate != null ? `${record.fatRate.toFixed(1)}%` : 'N/A'}</td>

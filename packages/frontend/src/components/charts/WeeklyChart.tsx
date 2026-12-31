@@ -16,7 +16,7 @@ export default function WeeklyChart({ data }: WeeklyChartProps) {
 
   const chartData = data.map(d => ({
     ...d,
-    dateLabel: formatZeppDate(d.date, 'EEE')
+    dateLabel: formatZeppDate(d.date, 'EEE dd/MM')
   }));
 
   return (

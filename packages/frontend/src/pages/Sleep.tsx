@@ -3,6 +3,7 @@ import { api } from '@/api/client';
 import SummaryCard from '@/components/cards/SummaryCard';
 import SleepChart from '@/components/charts/SleepChart';
 import DateRangePicker from '@/components/filters/DateRangePicker';
+import { useDatasetDateRange } from '@/hooks/useDatasetDateRange';
 import type { SleepRangeResponse } from '@zepp/core';
 import './Sleep.css';
 
@@ -12,12 +13,10 @@ interface DateRange {
 }
 
 export default function Sleep() {
-  // Default to last 90 days of actual data in DB (2021-01-01 to 2026-12-31)
-  // Using hardcoded range to avoid "No data" issue when today's date is outside data range
-  const [dateRange, setDateRange] = useState<DateRange>({
-    from: '2026-10-03',  // Last 90 days before 2026-12-31
-    to: '2026-12-31'     // Last date in database
-  });
+  // Default: last 90 days ending at the dataset's actual last date in DB
+  const defaultRange = useDatasetDateRange('sleep', 90);
+  const [customRange, setCustomRange] = useState<DateRange | null>(null);
+  const dateRange = customRange ?? defaultRange;
   const [data, setData] = useState<SleepRangeResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -36,11 +35,11 @@ export default function Sleep() {
   }, []);
 
   useEffect(() => {
-    loadData(dateRange.from, dateRange.to);
+    if (dateRange) loadData(dateRange.from, dateRange.to);
   }, [dateRange, loadData]);
 
   const handleRangeChange = (from: string, to: string) => {
-    setDateRange({ from, to });
+    setCustomRange({ from, to });
   };
 
   const sleepRecords = data?.data || [];
@@ -53,7 +52,7 @@ export default function Sleep() {
         <p className="page-description">Track your sleep duration, quality, and patterns</p>
       </div>
 
-      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={90} />
+      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={90} anchorDate={defaultRange?.to} />
 
       {loading ? (
         <div className="loading-spinner">

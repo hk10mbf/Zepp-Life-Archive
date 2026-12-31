@@ -4,6 +4,7 @@ import SummaryCard from '@/components/cards/SummaryCard';
 import ActivityChart from '@/components/charts/ActivityChart';
 import HeatmapCalendar from '@/components/charts/HeatmapCalendar';
 import DateRangePicker from '@/components/filters/DateRangePicker';
+import { useDatasetDateRange } from '@/hooks/useDatasetDateRange';
 import type { ActivityRangeResponse, ActivityHeatmapResponse } from '@zepp/core';
 import './Activity.css';
 
@@ -13,12 +14,10 @@ interface DateRange {
 }
 
 export default function Activity() {
-  // Default to last 90 days of actual data in DB (2021-01-01 to 2026-12-31)
-  // Using hardcoded range to avoid "No data" issue when today's date is outside data range
-  const [dateRange, setDateRange] = useState<DateRange>({
-    from: '2026-10-03',  // Last 90 days before 2026-12-31
-    to: '2026-12-31'     // Last date in database
-  });
+  // Default: last 90 days ending at the dataset's actual last date in DB
+  const defaultRange = useDatasetDateRange('activity', 90);
+  const [customRange, setCustomRange] = useState<DateRange | null>(null);
+  const dateRange = customRange ?? defaultRange;
   const [data, setData] = useState<ActivityRangeResponse | null>(null);
   const [heatmapData, setHeatmapData] = useState<ActivityHeatmapResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -42,11 +41,11 @@ export default function Activity() {
   }, []);
 
   useEffect(() => {
-    loadData(dateRange.from, dateRange.to);
+    if (dateRange) loadData(dateRange.from, dateRange.to);
   }, [dateRange, loadData]);
 
   const handleRangeChange = (from: string, to: string) => {
-    setDateRange({ from, to });
+    setCustomRange({ from, to });
   };
 
   const activities = data?.data || [];
@@ -59,7 +58,7 @@ export default function Activity() {
         <p className="page-description">Track your daily steps, distance, and calories burned</p>
       </div>
 
-      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={90} />
+      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={90} anchorDate={defaultRange?.to} />
 
       {loading ? (
         <div className="loading-spinner">

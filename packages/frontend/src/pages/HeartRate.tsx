@@ -3,6 +3,8 @@ import { api } from '@/api/client';
 import SummaryCard from '@/components/cards/SummaryCard';
 import HeartRateChart from '@/components/charts/HeartRateChart';
 import DateRangePicker from '@/components/filters/DateRangePicker';
+import { formatZeppDate } from '@/utils/dates';
+import { useDatasetDateRange } from '@/hooks/useDatasetDateRange';
 import type { HeartRateRangeResponse } from '@zepp/core';
 import './HeartRate.css';
 
@@ -12,12 +14,11 @@ interface DateRange {
 }
 
 export default function HeartRate() {
-  // Default to last 90 days of actual data in DB (2021-01-01 to 2026-12-31)
-  // Using hardcoded range to avoid "No data" issue when today's date is outside data range
-  const [dateRange, setDateRange] = useState<DateRange>({
-    from: '2026-10-03',  // Last 90 days before 2026-12-31
-    to: '2026-12-31'     // Last date in database
-  });
+  // Default: last 90 days ending at the dataset's actual last date in DB
+  // (heart rate recordings may end years before today)
+  const defaultRange = useDatasetDateRange('heartRate', 90);
+  const [customRange, setCustomRange] = useState<DateRange | null>(null);
+  const dateRange = customRange ?? defaultRange;
   const [data, setData] = useState<HeartRateRangeResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -36,11 +37,11 @@ export default function HeartRate() {
   }, []);
 
   useEffect(() => {
-    loadData(dateRange.from, dateRange.to);
+    if (dateRange) loadData(dateRange.from, dateRange.to);
   }, [dateRange, loadData]);
 
   const handleRangeChange = (from: string, to: string) => {
-    setDateRange({ from, to });
+    setCustomRange({ from, to });
   };
 
   const hrRecords = data?.data || [];
@@ -53,7 +54,7 @@ export default function HeartRate() {
         <p className="page-description">Monitor your heart rate trends and zones</p>
       </div>
 
-      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={90} />
+      <DateRangePicker onRangeChange={handleRangeChange} initialPreset={90} anchorDate={defaultRange?.to} />
 
       {loading ? (
         <div className="loading-spinner">
@@ -89,7 +90,7 @@ export default function HeartRate() {
           title="Peak HR"
           value={summary.maxHR ? Math.round(summary.maxHR) : null}
           unit="bpm"
-          subtitle={`On ${summary.maxHRDate || 'N/A'}`}
+          subtitle={`On ${formatZeppDate(summary.maxHRDate) || 'N/A'}`}
           color="orange"
         />
         <SummaryCard
@@ -97,7 +98,7 @@ export default function HeartRate() {
           title="Lowest HR"
           value={summary.minHR ? Math.round(summary.minHR) : null}
           unit="bpm"
-          subtitle={`On ${summary.minHRDate || 'N/A'}`}
+          subtitle={`On ${formatZeppDate(summary.minHRDate) || 'N/A'}`}
           color="blue"
         />
       </div>

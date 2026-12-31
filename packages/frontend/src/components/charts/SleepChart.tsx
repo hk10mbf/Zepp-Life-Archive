@@ -20,7 +20,7 @@ export default function SleepChart({ data, chartType = 'duration' }: SleepChartP
 
   const chartData = data.map(d => ({
     ...d,
-    dateLabel: formatZeppDate(d.date, 'MM/dd'),
+    dateLabel: formatZeppDate(d.date, 'dd/MM'),
     totalHours: ((d.deepSleepTime ?? 0) + (d.shallowSleepTime ?? 0)) / 60,
     deepHours: (d.deepSleepTime ?? 0) / 60,
     lightHours: (d.shallowSleepTime ?? 0) / 60,

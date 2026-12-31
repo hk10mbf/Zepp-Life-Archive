@@ -37,7 +37,7 @@ export default function Dashboard() {
     <div className="dashboard">
       <div className="dashboard-header">
         <h1>📊 Dashboard</h1>
-        <p className="dashboard-date">Today: {summary?.date || 'N/A'}</p>
+        <p className="dashboard-date">Today: {formatZeppDate(summary?.date) || 'N/A'}</p>
       </div>
 
       {/* Summary Cards */}
@@ -111,7 +111,7 @@ export default function Dashboard() {
                 <div className="record-content">
                   <div className="record-label">Max Steps</div>
                   <div className="record-value">{stats.records.maxSteps.steps?.toLocaleString()}</div>
-                  <div className="record-date">{formatZeppDate(stats.records.maxSteps.date, 'yyyy-MM-dd')}</div>
+                  <div className="record-date">{formatZeppDate(stats.records.maxSteps.date)}</div>
                 </div>
               </div>
             )}
@@ -121,7 +121,7 @@ export default function Dashboard() {
                 <div className="record-content">
                   <div className="record-label">Lowest Resting HR</div>
                   <div className="record-value">{Math.round(stats.records.minRestingHR.min_hr ?? 0)} bpm</div>
-                  <div className="record-date">{formatZeppDate(stats.records.minRestingHR.date, 'yyyy-MM-dd')}</div>
+                  <div className="record-date">{formatZeppDate(stats.records.minRestingHR.date)}</div>
                 </div>
               </div>
             )}
@@ -131,7 +131,7 @@ export default function Dashboard() {
                 <div className="record-content">
                   <div className="record-label">Best Sleep</div>
                   <div className="record-value">{((stats.records.bestSleep.total ?? 0) / 60).toFixed(1)}h</div>
-                  <div className="record-date">{formatZeppDate(stats.records.bestSleep.date, 'yyyy-MM-dd')}</div>
+                  <div className="record-date">{formatZeppDate(stats.records.bestSleep.date)}</div>
                 </div>
               </div>
             )}
