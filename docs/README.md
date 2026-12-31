@@ -56,12 +56,10 @@ Báo cáo test đầy đủ sau migration
 ### [Verification Checklist](migration/VERIFICATION.md)
 Checklist xác minh migration thành công
 
-## 📂 Root Documentation
+## 📂 Project Documentation
 
-Các file quan trọng ở root project:
-- **README.md** - Project overview và commands
-- **ORGANIZATION.md** - Project organization
-- **PROJECT_STRUCTURE.md** - Code structure details
+- **[ORGANIZATION.md](ORGANIZATION.md)** - Project organization
+- **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)** - Code structure details
 
 ## 🗂️ Archive
 

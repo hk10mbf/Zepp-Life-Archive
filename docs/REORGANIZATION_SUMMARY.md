@@ -171,7 +171,7 @@ Updated documentation section:
 3. Check **[docs/guides/API_GUIDE.md](guides/API_GUIDE.md)** for API
 
 ### For Developers
-1. Read **[PROJECT_STRUCTURE.md](../PROJECT_STRUCTURE.md)** for code structure
+1. Read **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)** for code structure
 2. Check **[docs/migration/](migration/)** for architecture decisions
 3. See **[docs/guides/API_GUIDE.md](guides/API_GUIDE.md)** for endpoints
 
@@ -226,7 +226,7 @@ Documentation is now organized and ready for:
 | API Reference | [docs/guides/API_GUIDE.md](guides/API_GUIDE.md) |
 | Migration Story | [docs/migration/](migration/) |
 | Testing Results | [docs/migration/TESTING_COMPLETE.md](migration/TESTING_COMPLETE.md) |
-| Project Structure | [../PROJECT_STRUCTURE.md](../PROJECT_STRUCTURE.md) |
+| Project Structure | [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) |
 | All Docs Index | [docs/README.md](README.md) |
 
 ---

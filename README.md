@@ -67,8 +67,8 @@ yarn frontend
 - **[Testing Complete](docs/migration/TESTING_COMPLETE.md)** - 31/31 tests passed ✅
 
 ### 📖 Project Info
-- **[Organization](ORGANIZATION.md)** - Project organization
-- **[Structure](PROJECT_STRUCTURE.md)** - Code structure details
+- **[Organization](docs/ORGANIZATION.md)** - Project organization
+- **[Structure](docs/PROJECT_STRUCTURE.md)** - Code structure details
 
 ### 📂 Full Documentation
 Browse all docs: **[docs/](docs/)** | [docs/README.md](docs/README.md)

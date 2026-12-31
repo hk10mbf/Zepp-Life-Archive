@@ -419,7 +419,7 @@ return <ActualContent data={data} />;
 - [Quick Start Guide](QUICK_START.md) - Getting started
 - [API Guide](API_GUIDE.md) - API endpoints reference
 - [Frontend Guide](FRONTEND_GUIDE.md) - User guide (needs update)
-- [Project Structure](../../PROJECT_STRUCTURE.md) - Code organization
+- [Project Structure](../PROJECT_STRUCTURE.md) - Code organization
 
 ---
 

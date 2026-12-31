@@ -70,7 +70,7 @@ zepp-life-archive/
 
 ### 2️⃣ For Developers
 ```
-1. PROJECT_STRUCTURE.md                   (root)
+1. PROJECT_STRUCTURE.md                   (docs/)
 2. docs/implementation/README-NEW.md
 3. docs/implementation/IMPLEMENTATION_STATUS.md
 4. docs/testing/TESTS_COMPLETE.md
